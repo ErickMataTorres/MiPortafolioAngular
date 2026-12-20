@@ -1,0 +1,131 @@
+@let es = language.current() === 'es';
+<div [class]="'preview ' + kind()" [class.live]="interactive()">
+  <div class="window">
+    @switch (kind()) {
+      @case ('certifications') {
+        <b><i></i>{{ es ? 'Certificaciones' : 'Certifications' }} <small>DEMO</small></b>
+        @for (row of rows; track row.id) {
+          @let days = row.days - shift();
+          <div class="line">
+            <strong>{{ row.id }}</strong
+            ><span>{{ days }} {{ es ? 'días' : 'days' }}</span>
+            <em [class.warn]="days <= 30" [class.bad]="days < 0">{{
+              days < 0
+                ? es
+                  ? 'Vencida'
+                  : 'Expired'
+                : days <= 30
+                  ? es
+                    ? 'Por vencer'
+                    : 'Expiring'
+                  : es
+                    ? 'Vigente'
+                    : 'Valid'
+            }}</em>
+          </div>
+        }
+        @if (interactive()) {
+          <label
+            >{{ es ? 'Avanzar días' : 'Days forward' }} +{{ shift()
+            }}<input
+              type="range"
+              min="0"
+              max="130"
+              [value]="shift()"
+              (input)="shift.set(+$any($event.target).value)"
+          /></label>
+        }
+      }
+      @case ('index') {
+        <b><i></i>{{ es ? 'Defectos por producción' : 'Defects per unit' }}<small>DEMO</small></b>
+        <div class="metric">
+          <strong>{{ rate() }}%</strong
+          ><span>{{ defects() + 2 }} {{ es ? 'defectos en 500 piezas' : 'defects in 500 units' }}</span>
+        </div>
+        <div class="line">
+          <strong>{{ es ? 'Línea' : 'Line' }} A</strong>
+          <div class="bar"><i [style.width.%]="(defects() / 16) * 100"></i></div>
+          <span>{{ defects() }} / 400</span>
+        </div>
+        <div class="line">
+          <strong>{{ es ? 'Línea' : 'Line' }} B</strong>
+          <div class="bar"><i style="width: 50%"></i></div>
+          <span>2 / 100</span>
+        </div>
+        @if (interactive()) {
+          <label
+            >{{ es ? 'Defectos en A' : 'Defects on A' }} · {{ defects()
+            }}<input
+              type="range"
+              min="0"
+              max="16"
+              [value]="defects()"
+              (input)="defects.set(+$any($event.target).value)"
+          /></label>
+        }
+      }
+      @case ('permissions') {
+        <b><i></i>{{ es ? 'Control de acceso' : 'Access control' }}<small>DEMO</small></b>
+        <div class="person">
+          <div>AL</div>
+          <span><strong>Alex Luna</strong><br />{{ es ? 'Inspección' : 'Inspection' }}</span
+          ><em [class.warn]="!approved()">{{
+            approved() ? (es ? 'Activa' : 'Active') : es ? 'Pendiente' : 'Pending'
+          }}</em>
+        </div>
+        <div class="line">
+          <strong>{{ es ? 'Acceso al sistema' : 'System access' }}</strong
+          ><span>{{ approved() ? (es ? 'Permitido' : 'Allowed') : es ? 'Bloqueado' : 'Blocked' }}</span>
+        </div>
+        @if (interactive()) {
+          <button (click)="approved.set(!approved())">
+            {{
+              approved()
+                ? es
+                  ? 'Reiniciar ejemplo'
+                  : 'Reset example'
+                : es
+                  ? 'Aprobar cuenta'
+                  : 'Approve account'
+            }}
+          </button>
+        }
+      }
+      @case ('movies') {
+        <b><i></i>{{ es ? 'Mi biblioteca' : 'My library' }}<small>DEMO</small></b>
+        <div class="posters">
+          @for (movie of movies; track movie; let i = $index) {
+            @if (!favoritesOnly() || starred()[i]) {
+              <div [class]="'poster p' + i">
+                @if (interactive()) {
+                  <button
+                    [attr.aria-label]="(es ? 'Favorito ' : 'Favorite ') + movie"
+                    [attr.aria-pressed]="starred()[i]"
+                    (click)="toggle(i)"
+                  >
+                    {{ starred()[i] ? '♥' : '♡' }}
+                  </button>
+                } @else {
+                  <span>{{ starred()[i] ? '♥' : '♡' }}</span>
+                }
+                <strong>{{ movie }}</strong>
+              </div>
+            }
+          }
+          @if (favoritesOnly() && !starred().includes(true)) {
+            <p>{{ es ? 'Sin favoritos' : 'No favorites' }}</p>
+          }
+        </div>
+        @if (interactive()) {
+          <label
+            ><input
+              type="checkbox"
+              [checked]="favoritesOnly()"
+              (change)="favoritesOnly.set(!favoritesOnly())"
+            />{{ es ? 'Solo favoritos' : 'Favorites only' }}</label
+          >
+        }
+      }
+    }
+  </div>
+</div>

@@ -1,576 +1,394 @@
-import {
-  EducationItem,
-  Experience,
-  Metric,
-  NavigationItem,
-  Project,
-  SkillGroup,
-  SpokenLanguage
-} from '../core/models/portfolio.model';
+import type { Experience, NavigationItem, Project } from '../core/models/portfolio.model';
+
+const t = (es: string, en = es) => ({ es, en });
+const active = t('Funcional', 'Working application');
+const developing = t('En desarrollo', 'In development');
+const prototype = t('Prototipo', 'Prototype');
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
-  { id: 'inicio', label: { es: 'Inicio', en: 'Home' } },
-  { id: 'perfil', label: { es: 'Perfil', en: 'About' } },
-  { id: 'experiencia', label: { es: 'Experiencia', en: 'Experience' } },
-  { id: 'proyectos', label: { es: 'Proyectos', en: 'Projects' } },
-  { id: 'tecnologias', label: { es: 'Tecnologías', en: 'Skills' } },
-  { id: 'formacion', label: { es: 'Formación', en: 'Education' } },
-  { id: 'contacto', label: { es: 'Contacto', en: 'Contact' } }
+  { id: 'proyectos', label: t('Proyectos', 'Projects') },
+  { id: 'experiencia', label: t('Experiencia', 'Experience') },
+  { id: 'tecnologias', label: t('Tecnologías', 'Skills') },
+  { id: 'contacto', label: t('Contacto', 'Contact') },
 ];
 
-export const HERO_METRICS: readonly Metric[] = [
-  {
-    value: '5+',
-    label: {
-      es: 'años desarrollando proyectos y soluciones',
-      en: 'years building projects and solutions'
-    }
+export const GITHUB = 'https://github.com/ErickMataTorres';
+export const LINKEDIN = 'https://www.linkedin.com/in/erickmatatorres/';
+export const EMAIL = 'AProgramador102@outlook.com';
+export const RESUMES = {
+  es: {
+    visual: 'Erick-Mata-Torres-CV-Desarrollador-Software-ES.pdf',
+    ats: 'Erick-Mata-Torres-CV-ATS-ES.pdf',
   },
-  {
-    value: '3',
-    label: {
-      es: 'puestos alcanzados mediante promociones internas',
-      en: 'roles reached through internal promotions'
-    }
+  en: {
+    visual: 'Erick-Mata-Torres-CV-Software-Developer-EN.pdf',
+    ats: 'Erick-Mata-Torres-CV-ATS-EN.pdf',
   },
-  {
-    value: '4',
-    label: {
-      es: 'proyectos principales documentados',
-      en: 'documented core projects'
-    }
-  },
-  {
-    value: 'ES / EN',
-    label: {
-      es: 'portafolio bilingüe y código en inglés',
-      en: 'bilingual portfolio with English code'
-    }
-  }
-];
-
-export const EXPERIENCES: readonly Experience[] = [
-  {
-    company: 'Contec / Conductores Tecnológicos de Juárez',
-    location: { es: 'Guasave, Sinaloa, México', en: 'Guasave, Sinaloa, Mexico' },
-    period: { es: 'Agosto 2025 – Actualidad', en: 'August 2025 – Present' },
-    summary: {
-      es: 'Trayectoria de crecimiento interno en aseguramiento de calidad dentro de la manufactura de arneses automotrices. La experiencia operativa ha sido la base para identificar oportunidades de digitalización, control y automatización.',
-      en: 'A track record of internal growth in quality assurance within automotive wiring-harness manufacturing. This operational experience has become the foundation for identifying opportunities in digitization, control, and automation.'
-    },
-    roles: [
-      {
-        title: { es: 'Supervisor de Aseguranza', en: 'Quality Assurance Supervisor' },
-        period: { es: '8 mayo 2026 – Actualidad', en: 'May 8, 2026 – Present' },
-        responsibilities: [
-          {
-            es: 'Supervisión y seguimiento de actividades de aseguramiento de calidad, liberaciones, hallazgos y cumplimiento de requerimientos.',
-            en: 'Supervision and follow-up of quality assurance activities, releases, findings, and compliance requirements.'
-          },
-          {
-            es: 'Coordinación operativa para dar continuidad a revisiones, correcciones y acciones enfocadas en prevenir reincidencias.',
-            en: 'Operational coordination to maintain continuity across inspections, corrections, and actions focused on preventing recurrence.'
-          },
-          {
-            es: 'Análisis de información y detección de oportunidades para mejorar trazabilidad, estandarización y control visual.',
-            en: 'Analysis of operational information and identification of opportunities to improve traceability, standardization, and visual control.'
-          }
-        ]
-      },
-      {
-        title: { es: 'Técnico de Aseguranza', en: 'Quality Assurance Technician' },
-        period: { es: '20 octubre 2025 – 7 mayo 2026', en: 'October 20, 2025 – May 7, 2026' },
-        responsibilities: [
-          {
-            es: 'Validación de dimensiones, amarres, ruteo, clips y componentes contra planos y requerimientos del proceso.',
-            en: 'Validation of dimensions, ties, routing, clips, and components against drawings and process requirements.'
-          },
-          {
-            es: 'Verificación de tableros, holders, horquillas, pistolas, picas y demás herramental utilizado en producción.',
-            en: 'Verification of boards, holders, forks, tools, and other production tooling.'
-          },
-          {
-            es: 'Documentación de hallazgos y apoyo en la definición y seguimiento de acciones correctivas.',
-            en: 'Documentation of findings and support in defining and following up corrective actions.'
-          }
-        ]
-      },
-      {
-        title: { es: 'Inspector de Calidad', en: 'Quality Inspector' },
-        period: { es: '12 agosto 2025 – 19 octubre 2025', en: 'August 12, 2025 – October 19, 2025' },
-        responsibilities: [
-          {
-            es: 'Inspección de arneses terminados y detección de defectos relacionados con ensamble, dimensiones y presentación.',
-            en: 'Inspection of completed wiring harnesses and detection of assembly, dimensional, and workmanship defects.'
-          },
-          {
-            es: 'Registro de resultados y comunicación de desviaciones al personal involucrado en el proceso.',
-            en: 'Recording results and communicating deviations to personnel involved in the process.'
-          }
-        ]
-      }
-    ],
-    tags: ['Quality', 'Manufacturing', 'Leadership', 'Process improvement', 'Automation']
-  },
-  {
-    company: 'MaxSoft México',
-    period: { es: 'Diciembre 2025 – Actualidad', en: 'December 2025 – Present' },
-    summary: {
-      es: 'Proyecto emprendedor enfocado en desarrollo web, soluciones personalizadas y automatización para negocios. Participación en definición de servicios, identidad digital, plantillas y construcción de productos.',
-      en: 'Entrepreneurial project focused on web development, custom solutions, and business automation. Involvement in service definition, digital identity, templates, and product development.'
-    },
-    roles: [
-      {
-        title: { es: 'Cofundador y Desarrollador de Software', en: 'Co-founder and Software Developer' },
-        period: { es: 'Diciembre 2025 – Actualidad', en: 'December 2025 – Present' },
-        responsibilities: [
-          {
-            es: 'Diseño y desarrollo de sitios, landing pages, catálogos y propuestas de software personalizado.',
-            en: 'Design and development of websites, landing pages, catalogs, and custom software proposals.'
-          },
-          {
-            es: 'Construcción de interfaces responsivas y despliegues en plataformas web modernas.',
-            en: 'Development of responsive interfaces and deployments on modern web platforms.'
-          },
-          {
-            es: 'Organización de un catálogo de plantillas y servicios tecnológicos para clientes potenciales.',
-            en: 'Organization of a catalog of templates and technology services for potential clients.'
-          }
-        ]
-      }
-    ],
-    tags: ['React', 'Vite', 'Tailwind CSS', 'Business', 'Web development'],
-    logo: 'assets/images/maxsoft-logo.webp'
-  },
-  {
-    company: 'Desarrollo independiente',
-    period: { es: '2018 – Actualidad', en: '2018 – Present' },
-    summary: {
-      es: 'Desarrollo continuo de sistemas web, aplicaciones de escritorio, automatizaciones, prototipos y soluciones de base de datos para fortalecer habilidades Full Stack.',
-      en: 'Continuous development of web systems, desktop applications, automations, prototypes, and database solutions to strengthen Full Stack capabilities.'
-    },
-    roles: [
-      {
-        title: { es: 'Desarrollador Full Stack', en: 'Full Stack Developer' },
-        period: { es: '2018 – Actualidad', en: '2018 – Present' },
-        responsibilities: [
-          {
-            es: 'Implementación de CRUD, autenticación, roles, APIs REST, reportes, dashboards y reglas de negocio.',
-            en: 'Implementation of CRUD operations, authentication, roles, REST APIs, reports, dashboards, and business rules.'
-          },
-          {
-            es: 'Modelado y administración de bases de datos con SQL Server, SQLite, PostgreSQL, Supabase y Azure SQL Database.',
-            en: 'Database modeling and management with SQL Server, SQLite, PostgreSQL, Supabase, and Azure SQL Database.'
-          }
-        ]
-      }
-    ],
-    tags: ['C#', '.NET', 'Angular', 'SQL', 'APIs', 'Automation']
-  },
-  {
-    company: 'Universidad Autónoma de Occidente',
-    location: { es: 'Los Mochis, Sinaloa, México', en: 'Los Mochis, Sinaloa, Mexico' },
-    period: { es: '2018 – 2020', en: '2018 – 2020' },
-    summary: {
-      es: 'Experiencia técnica y de desarrollo dentro del entorno universitario, apoyando procesos administrativos y equipos de cómputo.',
-      en: 'Technical and development experience within the university environment, supporting administrative processes and computer equipment.'
-    },
-    roles: [
-      {
-        title: { es: 'Desarrollador Web', en: 'Web Developer' },
-        period: { es: '2019 – 2020', en: '2019 – 2020' },
-        responsibilities: [
-          {
-            es: 'Desarrollo de funcionalidades con ASP.NET, JavaScript y SQL Server para gestión de alumnos y eventos.',
-            en: 'Development of features using ASP.NET, JavaScript, and SQL Server for student and event management.'
-          },
-          {
-            es: 'Automatización de constancias, reportes PDF y documentos administrativos.',
-            en: 'Automation of certificates, PDF reports, and administrative documents.'
-          }
-        ]
-      },
-      {
-        title: { es: 'Técnico en Mantenimiento', en: 'IT Maintenance Technician' },
-        period: { es: '2018', en: '2018' },
-        responsibilities: [
-          {
-            es: 'Mantenimiento preventivo y correctivo, instalación de software y diagnóstico de hardware y sistema operativo.',
-            en: 'Preventive and corrective maintenance, software installation, and hardware and operating-system diagnostics.'
-          }
-        ]
-      }
-    ],
-    tags: ['ASP.NET', 'JavaScript', 'SQL Server', 'PDF', 'IT support']
-  }
-];
-
-const pendingResources = {
-  screenshots: {
-    es: 'Capturas con datos de demostración pendientes',
-    en: 'Screenshots with demo data pending'
-  },
-  repository: {
-    es: 'Repositorio en preparación',
-    en: 'Repository being prepared'
-  }
 } as const;
 
 export const PROJECTS: readonly Project[] = [
   {
-    slug: 'assurance-certification-system',
-    title: {
-      es: 'Sistema de Certificaciones “Aseguranza”',
-      en: '“Aseguranza” Certification Management System'
-    },
-    shortDescription: {
-      es: 'Aplicación de escritorio para administrar trabajadores, procesos, vigencias, fotografías, expedientes y credenciales.',
-      en: 'Desktop application for managing employees, processes, validity periods, photos, files, and credentials.'
-    },
-    problem: {
-      es: 'El control manual de certificaciones dificulta conocer vigencias, localizar expedientes y verificar rápidamente el estado de cada trabajador.',
-      en: 'Manual certification control makes it difficult to track validity periods, locate records, and quickly verify each employee’s status.'
-    },
-    solution: {
-      es: 'Sistema WinForms con lógica de negocio, base de datos relacional, estados visuales, cámara, generación de credenciales y conexión a Azure SQL Database.',
-      en: 'A WinForms system with business logic, a relational database, visual statuses, camera support, credential generation, and Azure SQL Database connectivity.'
-    },
-    highlights: [
-      {
-        es: 'Estados: vigente, por vencer, vencida, sin certificar y anulada.',
-        en: 'Statuses: active, expiring soon, expired, uncertified, and voided.'
-      },
-      {
-        es: 'Fotografías, expedientes, credenciales HTML y preparación para almacenamiento en la nube.',
-        en: 'Photos, files, HTML credentials, and preparation for cloud storage.'
-      },
-      {
-        es: 'Versiones con SQL Server, SQLite portable y Azure SQL Database.',
-        en: 'Versions using SQL Server, portable SQLite, and Azure SQL Database.'
-      }
-    ],
-    technologies: ['C#', '.NET', 'WinForms', 'SQL Server', 'SQLite', 'Azure SQL', 'WebView2'],
+    slug: 'aseguranza',
+    title: t('Aseguranza'),
+    status: active,
+    example: 'certifications',
+    intro: t(
+      'Consulta qué personas están certificadas para cada proceso y qué vigencias requieren atención.',
+      'Look up who is certified for each process and which certifications need attention.',
+    ),
+    problem: t(
+      'Una persona puede estar certificada para un proceso y tener otro vencido. El estado debe calcularse por persona y proceso, incluso en equipos sin servidor.',
+      'A person may be qualified for one process while another certification has expired. Each combination needs its own status, even on a PC without a server.',
+    ),
+    approach: t(
+      'Separé las reglas de vigencia del acceso a datos. WinForms usa repositorios para SQL Server o SQLite. Agregué una vista previa a la importación de Excel, credenciales con fotografía, anulaciones y reportes PDF de vencimientos.',
+      'I separated expiration rules from storage. The WinForms client uses SQL Server or SQLite repositories. I added Excel import previews, photo badges, revocations and PDF expiration reports.',
+    ),
+    technologies: ['C#', '.NET', 'WinForms', 'SQL Server', 'SQLite', 'WebView2'],
+    categories: ['desktop', 'automation'],
+    repository: 'Aseguranza',
+  },
+  {
+    slug: 'ipd',
+    title: t('Control de defectos IPD', 'IPD defect tracking'),
+    status: active,
+    example: 'index',
+    intro: t(
+      'Registro de defectos por línea con indicadores en tiempo real, permisos por usuario e historial de cambios.',
+      'Production-line defect reports with live metrics, user permissions and an audit trail.',
+    ),
+    problem: t(
+      'Al comparar líneas con volúmenes de producción distintos, el promedio simple de porcentajes distorsiona el resultado global.',
+      'A simple average of percentages misrepresents the overall rate when lines produce different volumes.',
+    ),
+    approach: t(
+      'Calculé el indicador a partir de los totales de defectos y producción. Implementé captura por turno, políticas de acceso por fila en PostgreSQL, una bitácora de cambios y actualizaciones en tiempo real con Supabase.',
+      'I calculated the rate from total defects and total output. I implemented shift-level reporting, PostgreSQL row-level security, an audit log and live updates with Supabase.',
+    ),
+    technologies: ['Angular', 'TypeScript', 'PostgreSQL', 'Supabase', 'Realtime', 'RLS'],
+    categories: ['web', 'automation'],
+    repository: 'ipd-quality-control',
+  },
+  {
+    slug: 'partaudit',
+    title: t('PartAudit'),
+    status: developing,
+    example: 'permissions',
+    intro: t(
+      'Aplicación para planear auditorías de piezas y comparar cada unidad con su plano de ingeniería.',
+      'An application for planning part audits and checking individual units against engineering drawings.',
+    ),
+    problem: t(
+      'Las revisiones mensuales requieren distinguir quién puede registrar una inspección, consultar evidencia o administrar cuentas.',
+      'Monthly inspections need clear boundaries between people who record checks, review evidence and manage accounts.',
+    ),
+    approach: t(
+      'Diseñé un esquema de 22 tablas y políticas de acceso por fila. Implementé el registro, la aprobación y la desactivación de cuentas con historial de cambios. La captura de auditorías sigue en desarrollo.',
+      'I designed a 22-table schema with row-level security. I implemented sign-up, account approval and deactivation with change history. Audit entry is still in development.',
+    ),
+    technologies: ['Angular', 'PostgreSQL', 'Supabase', 'TypeScript', 'Vitest'],
+    categories: ['web'],
+  },
+  {
+    slug: 'movietracker',
+    title: t('MovieTracker'),
+    status: t('MVP funcional', 'Working MVP'),
+    example: 'movies',
+    intro: t(
+      'Biblioteca personal de películas con búsqueda, filtros, favoritos y seguimiento de lo que falta por ver.',
+      'A movie library with search, filters, favorites and a watchlist.',
+    ),
+    problem: t(
+      'Cuando alguien escribe rápido, una petición anterior puede terminar después de la última y mostrar resultados incorrectos.',
+      'When someone types quickly, an earlier request can finish last and overwrite the newest results.',
+    ),
+    approach: t(
+      'Conecté Angular a una API en Hono con Bun y SQLite. La búsqueda espera una pausa al escribir y cancela solicitudes obsoletas. La integración superó 124 pruebas automatizadas, 65 de backend y 59 de frontend.',
+      'I connected Angular to a Hono API running on Bun with SQLite. Search waits for a typing pause and cancels stale requests. The integration passed 124 automated tests across the backend (65) and frontend (59).',
+    ),
+    technologies: ['Angular', 'Hono', 'Bun', 'Drizzle ORM', 'SQLite', 'Vitest'],
+    categories: ['web'],
+  },
+  {
+    slug: 'liberaciones',
+    title: t('Liberaciones y hallazgos', 'Inspection sign-offs'),
+    status: t('Prototipo web local', 'Local web prototype'),
+    intro: t(
+      'Migración de una herramienta de Excel y Access a una aplicación web que funciona sin conexión.',
+      'Moving a tool from Excel and Access to a web application that works offline.',
+    ),
+    problem: t(
+      'Cada punto de inspección tiene una tolerancia. Si una medida queda fuera del intervalo, el equipo necesita localizar el hallazgo y seguir su corrección.',
+      'Each inspection point has its own tolerance. If a measurement falls outside that range, the team needs to locate the issue and track the correction.',
+    ),
+    approach: t(
+      'En VBA vinculé las mediciones con puntos del plano. En el prototipo web implementé importación selectiva, equivalencias entre catálogos y una vista previa para revisar cambios por lote antes de guardarlos en IndexedDB.',
+      'In VBA I linked measurements to drawing locations. In the web prototype I added selective imports, catalog mapping and a preview of batch changes before saving to IndexedDB.',
+    ),
+    technologies: ['Excel VBA', 'Access', 'JavaScript', 'IndexedDB'],
+    categories: ['web', 'automation'],
+  },
+  {
+    slug: 'skillquest',
+    title: t('SkillQuest'),
+    status: active,
+    intro: t(
+      'Ocho minijuegos bilingües para practicar la detección de defectos y el orden de los procesos desde el celular.',
+      'Eight bilingual mini-games for practicing defect detection and process sequencing on a phone.',
+    ),
+    problem: t(
+      'En una actividad de capacitación breve, crear cuentas y explicar controles complejos deja poco tiempo para jugar.',
+      'Account setup and complex controls leave little time for play in a short training session.',
+    ),
+    approach: t(
+      'Creé una aplicación sin registro con juegos de memoria, inspección visual, palabras y preguntas rápidas. Adapté los controles a pantallas táctiles y añadí puntuaciones y traducciones al inglés.',
+      'I built a sign-up-free application with memory games, visual inspection, word puzzles and timed quizzes. I added touch controls, scoring and English translations.',
+    ),
+    technologies: ['Angular', 'TypeScript', 'Tailwind CSS', 'Vitest'],
+    categories: ['web', 'mobile'],
+  },
+  {
+    slug: 'revision-3d',
+    title: t('Inspección de arneses 3D', '3D harness inspection'),
+    status: prototype,
+    intro: t(
+      'Simulador web para explorar un arnés, cambiar componentes y registrar defectos de ejemplo.',
+      'A web simulator for exploring a wiring harness, changing components and recording sample defects.',
+    ),
+    problem: t(
+      'En una imagen fija es difícil estudiar la orientación de un conector y su posición respecto a las ramas del arnés.',
+      'A still image makes it difficult to study the orientation of a connector relative to the harness branches.',
+    ),
+    approach: t(
+      'El prototipo permite girar y acercar el modelo, separar piezas y exportar resultados. La geometría es ilustrativa y no sirve para validar dimensiones de producción.',
+      'The prototype supports rotation, zoom, an exploded view and result exports. Its illustrative geometry is unsuitable for production measurements.',
+    ),
+    technologies: ['JavaScript', 'Three.js', 'HTML', 'WebGL'],
+    categories: ['web'],
+  },
+  {
+    slug: 'maxsoft',
+    title: t('MaxSoft México'),
+    status: active,
+    repository: 'MaxSoftNew',
+    intro: t(
+      'Catálogo de ocho diseños web para negocios de distintos giros.',
+      'A catalog of eight website designs for different industries.',
+    ),
+    problem: t(
+      'Una clínica necesita presentar consultas, mientras que un restaurante necesita destacar su menú.',
+      'A clinic needs to present appointment options while a restaurant needs to showcase its menu.',
+    ),
+    approach: t(
+      'Como cofundador, trabajé en el sitio y en ocho plantillas adaptables, entre ellas una clínica, un restaurante, un gimnasio y una inmobiliaria.',
+      'As co-founder I worked on the site and eight responsive templates, including designs for a clinic, restaurant, gym and real estate agency.',
+    ),
+    technologies: ['HTML', 'CSS', 'JavaScript'],
+    categories: ['web'],
+  },
+  {
+    slug: 'eventos',
+    title: t('Eventos académicos', 'Academic events'),
+    status: active,
+    repository: 'Talleres',
+    intro: t(
+      'Inscripción, asistencia y emisión de constancias para congresos y talleres.',
+      'Registration, attendance and certificates for conferences and workshops.',
+    ),
+    problem: t(
+      'Generar constancias manualmente obligaba a consultar y transcribir los mismos datos de los participantes.',
+      'Creating certificates manually required staff to copy the same registration data repeatedly.',
+    ),
+    approach: t(
+      'Desarrollé módulos para administrar talleres, profesores y participantes. Automaticé las constancias en PDF y los reportes en Excel a partir de los registros de asistencia.',
+      'I built modules for workshops, instructors and participants. I automated PDF certificates and Excel reports using attendance records.',
+    ),
+    technologies: ['C#', 'ASP.NET', 'SQL Server', 'JavaScript'],
+    categories: ['web', 'automation'],
+  },
+  {
+    slug: 'pos',
+    title: t('Inventario y punto de venta', 'Inventory and point of sale'),
+    status: active,
+    intro: t(
+      'Control de productos, almacenes y movimientos en una aplicación de escritorio.',
+      'A desktop application for products, warehouses and stock movements.',
+    ),
+    problem: t(
+      'El personal necesita distinguir existencias y movimientos por almacén.',
+      'Staff need to distinguish stock and movements by warehouse.',
+    ),
+    approach: t(
+      'Implementé catálogos de productos, entradas y salidas, permisos de usuario y reportes con WinForms y SQL Server.',
+      'I implemented product catalogs, stock movements, user permissions and reports using WinForms and SQL Server.',
+    ),
+    technologies: ['C#', 'WinForms', 'SQL Server'],
     categories: ['desktop'],
-    status: 'active',
-    resourceStatus: pendingResources,
-    featured: true
   },
   {
-    slug: 'ipd-management-platform',
-    title: {
-      es: 'Plataforma de Gestión IPD',
-      en: 'IPD Management Platform'
-    },
-    shortDescription: {
-      es: 'Aplicación web multiusuario para capturar producción, defectos e indicadores IPD por línea.',
-      en: 'Multi-user web application for capturing production, defects, and IPD indicators by line.'
-    },
-    problem: {
-      es: 'La captura distribuida de producción y defectos requiere centralización, control de acceso y visualización en tiempo real.',
-      en: 'Distributed production and defect capture requires centralization, access control, and real-time visibility.'
-    },
-    solution: {
-      es: 'Aplicación Angular con Supabase, autenticación, roles, RLS, captura diaria, desglose de defectos, dashboard y operaciones en tiempo real.',
-      en: 'Angular application with Supabase, authentication, roles, RLS, daily capture, defect breakdown, dashboards, and real-time operations.'
-    },
-    highlights: [
-      {
-        es: 'Roles Admin, Supervisor y Viewer con políticas Row Level Security.',
-        en: 'Admin, Supervisor, and Viewer roles with Row Level Security policies.'
-      },
-      {
-        es: 'Live Operations con actualizaciones, alertas y sonido.',
-        en: 'Live Operations with updates, alerts, and sound.'
-      },
-      {
-        es: 'Interfaz en español, implementación técnica en inglés y tema claro/oscuro.',
-        en: 'Spanish interface, English technical implementation, and light/dark theme.'
-      }
-    ],
-    technologies: ['Angular', 'TypeScript', 'Supabase', 'PostgreSQL', 'Realtime', 'RLS'],
-    categories: ['web'],
-    status: 'development',
-    resourceStatus: pendingResources,
-    featured: true
-  },
-  {
-    slug: 'quality-findings-system',
-    title: {
-      es: 'Sistema Visual de Liberaciones y Hallazgos',
-      en: 'Visual Release and Quality Findings System'
-    },
-    shortDescription: {
-      es: 'Solución en Excel/VBA con layouts interactivos, validación dimensional, estados y trazabilidad de hallazgos.',
-      en: 'Excel/VBA solution with interactive layouts, dimensional validation, statuses, and finding traceability.'
-    },
-    problem: {
-      es: 'El seguimiento manual de puntos inspeccionados y hallazgos dificulta visualizar el estado de una estación y consultar el historial.',
-      en: 'Manual tracking of inspected points and findings makes it difficult to visualize station status and review history.'
-    },
-    solution: {
-      es: 'Primera versión funcional en Excel/VBA para validar el proceso real; migración planeada a una aplicación web multiusuario.',
-      en: 'A functional Excel/VBA first version used to validate the real process; migration to a multi-user web application is planned.'
-    },
-    highlights: [
-      {
-        es: 'Registro por fecha, turno, línea, estación, arnés, modelo, nivel de diseño y punto.',
-        en: 'Capture by date, shift, line, station, harness, model, design level, and point.'
-      },
-      {
-        es: 'Estados abierto, en proceso y cerrado representados directamente sobre el layout.',
-        en: 'Open, in-progress, and closed statuses displayed directly on the layout.'
-      },
-      {
-        es: 'Validación de mediciones contra tolerancias y formularios para apertura y cierre.',
-        en: 'Measurement validation against tolerances and forms for opening and closing findings.'
-      }
-    ],
-    technologies: ['Excel', 'VBA', 'Automation', 'Dashboards', 'Angular (planned)'],
-    categories: ['automation', 'web'],
-    status: 'planned',
-    resourceStatus: pendingResources,
-    featured: true
-  },
-  {
-    slug: 'maxsoft-mexico',
-    title: { es: 'MaxSoft México', en: 'MaxSoft Mexico' },
-    shortDescription: {
-      es: 'Sitio comercial y catálogo de soluciones tecnológicas, páginas web y plantillas para negocios.',
-      en: 'Commercial website and catalog of technology solutions, websites, and business templates.'
-    },
-    problem: {
-      es: 'Los negocios pequeños requieren una presencia digital clara y soluciones accesibles para presentar sus servicios.',
-      en: 'Small businesses need a clear digital presence and accessible solutions to present their services.'
-    },
-    solution: {
-      es: 'Marca digital con catálogo de plantillas, sitios responsivos y propuestas de desarrollo personalizado.',
-      en: 'A digital brand with a template catalog, responsive websites, and custom development proposals.'
-    },
-    highlights: [
-      {
-        es: 'Más de diez conceptos de plantillas orientadas a distintos giros.',
-        en: 'More than ten template concepts focused on different business sectors.'
-      },
-      {
-        es: 'Despliegue web y construcción de interfaces responsivas.',
-        en: 'Web deployment and development of responsive interfaces.'
-      }
-    ],
-    technologies: ['React', 'Vite', 'Tailwind CSS', 'Bootstrap', 'Netlify', 'Vercel'],
-    categories: ['web'],
-    status: 'active',
-    resourceStatus: pendingResources,
-    liveUrl: 'https://maxsoftmexico.com'
-  },
-  {
-    slug: 'academic-events-system',
-    title: {
-      es: 'Sistema de Gestión de Eventos Académicos',
-      en: 'Academic Event Management System'
-    },
-    shortDescription: {
-      es: 'Sistema web para congresos, inscripción de participantes, control de asistentes y generación de constancias.',
-      en: 'Web system for conferences, participant registration, attendance control, and certificate generation.'
-    },
-    problem: {
-      es: 'La gestión manual de registros, asistentes y documentos incrementa el tiempo administrativo y el riesgo de errores.',
-      en: 'Manual management of registrations, attendees, and documents increases administrative time and the risk of errors.'
-    },
-    solution: {
-      es: 'Sistema con módulos CRUD, inscripción en línea y generación automática de constancias PDF y reportes Excel.',
-      en: 'A system with CRUD modules, online registration, and automatic generation of PDF certificates and Excel reports.'
-    },
-    highlights: [
-      {
-        es: 'Administración de participantes, eventos y asistencia.',
-        en: 'Participant, event, and attendance management.'
-      },
-      {
-        es: 'Automatización de documentos y reportes.',
-        en: 'Document and report automation.'
-      }
-    ],
-    technologies: ['ASP.NET', 'Angular', 'SQL Server', 'JavaScript', 'PDF', 'Excel'],
-    categories: ['web'],
-    status: 'completed',
-    resourceStatus: pendingResources,
-    featured: true
-  },
-  {
-    slug: 'inventory-pos-system',
-    title: {
-      es: 'Sistema de Inventario y Punto de Venta',
-      en: 'Inventory and Point-of-Sale System'
-    },
-    shortDescription: {
-      es: 'Aplicación de escritorio para productos, usuarios, almacenes, movimientos, permisos y reportes.',
-      en: 'Desktop application for products, users, warehouses, movements, permissions, and reports.'
-    },
-    problem: {
-      es: 'El inventario requiere un registro centralizado de entradas, salidas, existencias y permisos de usuario.',
-      en: 'Inventory operations require centralized tracking of entries, exits, stock levels, and user permissions.'
-    },
-    solution: {
-      es: 'Aplicación WinForms con base de datos SQL Server, administración de catálogos, movimientos y generación de reportes.',
-      en: 'A WinForms application with SQL Server, catalog administration, inventory movements, and report generation.'
-    },
-    highlights: [
-      {
-        es: 'Control de productos, almacenes y movimientos.',
-        en: 'Product, warehouse, and movement control.'
-      },
-      {
-        es: 'Permisos por usuario y reportes operativos.',
-        en: 'User permissions and operational reports.'
-      }
-    ],
-    technologies: ['C#', 'WinForms', 'SQL Server', 'Reports'],
-    categories: ['desktop'],
-    status: 'completed',
-    resourceStatus: pendingResources
-  },
-  {
-    slug: 'community-treasury',
-    title: {
-      es: 'Sistema de Tesorería Comunitaria',
-      en: 'Community Treasury System'
-    },
-    shortDescription: {
-      es: 'Sistema para controlar ingresos, egresos, usuarios y permisos en versiones web y de escritorio.',
-      en: 'System for controlling income, expenses, users, and permissions in web and desktop versions.'
-    },
-    problem: {
-      es: 'El registro financiero comunitario necesita orden, historial, clasificación y control de acceso.',
-      en: 'Community financial records require organization, history, classification, and access control.'
-    },
-    solution: {
-      es: 'Sistema administrativo con movimientos financieros, usuarios con roles y consultas de seguimiento.',
-      en: 'Administrative system with financial movements, role-based users, and tracking queries.'
-    },
-    highlights: [
-      {
-        es: 'Registro de ingresos y egresos.',
-        en: 'Income and expense tracking.'
-      },
-      {
-        es: 'Control de usuarios y roles.',
-        en: 'User and role management.'
-      }
-    ],
-    technologies: ['C#', 'ASP.NET', 'SQL Server', 'Desktop'],
-    categories: ['web', 'desktop'],
-    status: 'completed',
-    resourceStatus: pendingResources
+    slug: 'tesoreria',
+    title: t('Tesorería comunitaria', 'Community treasury'),
+    status: active,
+    repository: 'WindowsTesoreria',
+    intro: t(
+      'Registro de ingresos y egresos en versiones de escritorio y web.',
+      'Income and expense tracking for desktop and web.',
+    ),
+    problem: t(
+      'Para revisar movimientos era necesario distinguir el tipo de operación y controlar quién podía registrarla.',
+      'Reviewing transactions required identifying their type and limiting who could record them.',
+    ),
+    approach: t(
+      'Desarrollé consultas de movimientos, clasificación de ingresos y egresos y control de acceso por usuario.',
+      'I built transaction history, income and expense categories and user access controls.',
+    ),
+    technologies: ['C#', 'ASP.NET', 'SQL Server', 'WinForms'],
+    categories: ['desktop', 'web'],
   },
   {
     slug: 'ecoride',
-    title: { es: 'EcoRide', en: 'EcoRide' },
-    shortDescription: {
-      es: 'Concepto móvil offline-first para renta local de scooters eléctricos y control de tiempo.',
-      en: 'Offline-first mobile concept for local electric-scooter rentals and time control.'
-    },
-    problem: {
-      es: 'Un negocio de renta local necesita controlar unidades disponibles, tiempo contratado y alertas sin depender siempre de internet.',
-      en: 'A local rental business needs to control available units, rental time, and alerts without always depending on internet access.'
-    },
-    solution: {
-      es: 'Prototipo con .NET MAUI y SQLite para registrar rentas, disponibilidad y finalización del tiempo contratado.',
-      en: 'Prototype using .NET MAUI and SQLite to register rentals, availability, and rental-time completion.'
-    },
-    highlights: [
+    title: t('EcoRide'),
+    status: prototype,
+    repository: 'EcoRide',
+    intro: t(
+      'Control de rentas de scooters eléctricos, disponibilidad y formas de pago.',
+      'Electric scooter rentals, availability and payment methods.',
+    ),
+    problem: t(
+      'Un negocio de renta necesita saber qué unidades están disponibles y cuándo termina cada servicio.',
+      'A rental business needs to see which scooters are available and when each rental ends.',
+    ),
+    approach: t(
+      'Desarrollé una versión web en C# con controladores para rentas, usuarios, scooters y formas de pago. También exploré una versión móvil con almacenamiento local.',
+      'I built a C# web version with controllers for rentals, users, scooters and payment methods. I also explored a mobile version with local storage.',
+    ),
+    technologies: ['C#', 'ASP.NET Core', '.NET MAUI', 'SQLite'],
+    categories: ['mobile', 'web'],
+  },
+  {
+    slug: 'gyms',
+    title: t('Gestión de gimnasio', 'Gym management'),
+    status: prototype,
+    repository: 'GYMS',
+    intro: t(
+      'Registro de socios, suscripciones, compras y asistencia.',
+      'Member registration, subscriptions, purchases and attendance.',
+    ),
+    problem: t(
+      'Una suscripción y una visita son eventos distintos en el historial del socio.',
+      'A membership and a visit are distinct events in a member’s history.',
+    ),
+    approach: t(
+      'Organicé los flujos de registro, suscripción, compra y asistencia en controladores separados de una aplicación MVC.',
+      'I organized registration, subscription, purchase and attendance workflows into separate MVC controllers.',
+    ),
+    technologies: ['C#', 'ASP.NET MVC', 'JavaScript'],
+    categories: ['web'],
+  },
+  {
+    slug: 'toolcontrol',
+    title: t('ToolControl'),
+    status: t('Diseño funcional', 'Requirements design'),
+    intro: t(
+      'Propuesta para identificar herramientas por QR y dar seguimiento a préstamos y revisiones.',
+      'A proposal to identify tools by QR code and track loans and inspections.',
+    ),
+    problem: t(
+      'Cuando se entrega un juego de herramientas, cada pieza puede tener un historial de revisiones distinto.',
+      'Each tool within a checked-out set may have a different inspection history.',
+    ),
+    approach: t(
+      'Definí requisitos para identificar juegos y piezas, asociarlos a un responsable y programar revisiones. Angular y Supabase son las tecnologías propuestas.',
+      'I defined requirements for tracking sets and individual tools, assigning responsibility and scheduling inspections. Angular and Supabase are the proposed technologies.',
+    ),
+    technologies: ['Angular', 'Supabase', 'PostgreSQL'],
+    categories: ['web', 'automation'],
+  },
+];
+
+export const EXPERIENCES: readonly Experience[] = [
+  {
+    company: t('Contec'),
+    period: t('Oct 2026 – actualidad', 'Oct 2026 – present'),
+    title: t('Supervisor Administrativo de Aseguranza', 'Administrative Supervisor, Quality Assurance'),
+    summary: t(
+      'Desde mi ascenso en octubre, desarrollo software interno a partir de las necesidades de los equipos de planta. Busco reducir el tiempo de captura, el trabajo manual y los costos de operación. Por ejemplo, creé una herramienta en Excel VBA que ubica medidas fuera de tolerancia por estación. Ahora desarrollo su versión web sin conexión.',
+      'Since my October promotion, I have been responsible for building internal software for plant teams. My goal is to reduce data entry time, manual work and operating costs. For example, I built an Excel VBA tool to flag out-of-tolerance measurements by workstation. I am now developing an offline web version.',
+    ),
+    progression: [
+      { date: t('Ago 2025', 'Aug 2025'), role: t('Inspector de Calidad', 'Quality Inspector') },
+      { date: t('Oct 2025'), role: t('Técnico de Aseguranza', 'Quality Assurance Technician') },
+      { date: t('May 2026'), role: t('Supervisor de Aseguranza', 'Quality Assurance Supervisor') },
       {
-        es: 'Operación local y persistencia SQLite.',
-        en: 'Local operation and SQLite persistence.'
+        date: t('Oct 2026'),
+        role: t(
+          'Supervisor Administrativo de Aseguranza',
+          'Administrative Supervisor, Quality Assurance',
+        ),
       },
-      {
-        es: 'Renta de una o varias unidades y alertas de tiempo.',
-        en: 'Single or multiple unit rentals with time alerts.'
-      }
     ],
-    technologies: ['.NET MAUI', 'C#', 'SQLite', 'Offline-first'],
-    categories: ['mobile'],
-    status: 'concept',
-    resourceStatus: pendingResources
-  }
+  },
+  {
+    company: t('MaxSoft México'),
+    period: t('Dic 2025 – actualidad', 'Dec 2025 – present'),
+    title: t('Cofundador y desarrollador Full Stack', 'Co-founder and Full Stack Developer'),
+    summary: t(
+      'Diseño sitios y automatizaciones para pequeños negocios. Desarrollé un catálogo de ocho plantillas que adapta el contenido y la navegación a cada giro.',
+      'I design websites and automation tools for small businesses. I built a catalog of eight templates with industry-specific content and navigation.',
+    ),
+  },
+  {
+    company: t('Proyectos independientes', 'Independent projects'),
+    period: t('2018 – actualidad', '2018 – present'),
+    title: t('Desarrollador Full Stack', 'Full Stack Developer'),
+    summary: t(
+      'Desarrollo aplicaciones web y de escritorio. He trabajado con APIs REST, permisos por rol, reportes e importaciones de datos para inventarios, tesorería y control de calidad.',
+      'I build web and desktop applications. I have implemented REST APIs, role-based access, reports and data imports for inventory, treasury and quality management.',
+    ),
+  },
+  {
+    company: t('Universidad Autónoma de Occidente'),
+    period: t('2018 – 2020'),
+    title: t('Desarrollador web', 'Web Developer'),
+    summary: t(
+      'De 2019 a 2020 desarrollé módulos para eventos académicos y automaticé la generación de constancias PDF y reportes Excel con ASP.NET y SQL Server.',
+      'From 2019 to 2020 I built academic event modules and automated PDF certificates and Excel reports with ASP.NET and SQL Server.',
+    ),
+    previous: t(
+      'En 2018 trabajé en mantenimiento de equipos y soporte técnico.',
+      'In 2018 I worked in computer maintenance and technical support.',
+    ),
+  },
 ];
 
-export const SKILL_GROUPS: readonly SkillGroup[] = [
+export const SKILL_GROUPS = [
   {
-    title: { es: 'Lenguajes', en: 'Languages' },
-    description: {
-      es: 'Lenguajes utilizados en aplicaciones, automatizaciones y bases de datos.',
-      en: 'Languages used across applications, automations, and databases.'
-    },
-    items: ['C#', 'TypeScript', 'JavaScript', 'SQL', 'HTML5', 'CSS3 / SCSS', 'VBA']
+    title: t('Backend y APIs', 'Backend and APIs'),
+    items: ['C#', '.NET', 'ASP.NET Core', 'Entity Framework', 'REST', 'Hono', 'Bun'],
   },
   {
-    title: { es: 'Frontend', en: 'Frontend' },
-    description: {
-      es: 'Interfaces responsivas, componentes reutilizables y experiencias web modernas.',
-      en: 'Responsive interfaces, reusable components, and modern web experiences.'
-    },
-    items: ['Angular', 'React', 'RxJS', 'Angular Material', 'Tailwind CSS', 'Bootstrap', 'Responsive Design']
+    title: t('Frontend'),
+    items: [
+      'Angular',
+      'TypeScript',
+      'RxJS',
+      'JavaScript',
+      'React',
+      'Angular Material',
+      'Tailwind CSS',
+      'SCSS',
+    ],
   },
   {
-    title: { es: 'Backend y APIs', en: 'Backend and APIs' },
-    description: {
-      es: 'Servicios, reglas de negocio, autenticación e integración de datos.',
-      en: 'Services, business rules, authentication, and data integration.'
-    },
-    items: ['ASP.NET Core', 'ASP.NET Framework', 'Node.js', 'Express', 'NestJS', 'REST APIs', 'JWT']
+    title: t('Datos', 'Data'),
+    items: ['SQL Server', 'PostgreSQL', 'SQLite', 'Supabase', 'Azure SQL', 'IndexedDB'],
   },
   {
-    title: { es: 'Datos y nube', en: 'Data and cloud' },
-    description: {
-      es: 'Diseño relacional, procedimientos, persistencia local y servicios administrados.',
-      en: 'Relational design, procedures, local persistence, and managed services.'
-    },
-    items: ['SQL Server', 'SQLite', 'PostgreSQL', 'Supabase', 'Azure SQL Database', 'Stored Procedures', 'RLS']
+    title: t('Escritorio y automatización', 'Desktop and automation'),
+    items: ['WinForms', 'WPF', '.NET MAUI', 'WebView2', 'Excel VBA'],
   },
   {
-    title: { es: 'Desktop y móvil', en: 'Desktop and mobile' },
-    description: {
-      es: 'Aplicaciones empresariales locales, captura de imágenes y prototipos móviles.',
-      en: 'Local business applications, image capture, and mobile prototypes.'
-    },
-    items: ['WinForms', 'WPF', '.NET MAUI', 'WebView2', 'AForge.Video', 'Offline-first']
+    title: t('Pruebas y entrega', 'Testing and delivery'),
+    items: ['Vitest', 'Git', 'GitHub', 'Netlify', 'Vercel', 'Swagger / OpenAPI'],
   },
-  {
-    title: { es: 'Herramientas y automatización', en: 'Tools and automation' },
-    description: {
-      es: 'Flujo de desarrollo, despliegue, control de versiones y productividad.',
-      en: 'Development workflow, deployment, version control, and productivity.'
-    },
-    items: ['Git', 'GitHub', 'Docker', 'Excel VBA', 'Netlify', 'Vercel', 'Visual Studio', 'VS Code']
-  }
-];
-
-export const EDUCATION: readonly EducationItem[] = [
-  {
-    degree: {
-      es: 'Licenciatura en Sistemas Computacionales',
-      en: 'Bachelor’s Degree in Computer Systems'
-    },
-    institution: 'Universidad Autónoma de Occidente (UAdeO)',
-    period: { es: 'Finalizada en julio de 2020', en: 'Completed in July 2020' },
-    detail: {
-      es: 'Formación en desarrollo de software, programación, bases de datos, análisis de sistemas y solución de problemas mediante tecnología.',
-      en: 'Education in software development, programming, databases, systems analysis, and technology-driven problem solving.'
-    }
-  }
-];
-
-export const SPOKEN_LANGUAGES: readonly SpokenLanguage[] = [
-  {
-    name: { es: 'Español', en: 'Spanish' },
-    level: { es: 'Nativo', en: 'Native' }
-  },
-  {
-    name: { es: 'Inglés', en: 'English' },
-    level: { es: 'B2 · Intermedio', en: 'B2 · Intermediate' }
-  },
-  {
-    name: { es: 'Portugués', en: 'Portuguese' },
-    level: { es: 'B2 · Intermedio', en: 'B2 · Intermediate' }
-  }
 ];

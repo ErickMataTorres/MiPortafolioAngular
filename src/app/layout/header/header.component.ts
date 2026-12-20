@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, signal, HostListener } from '@angular/core';
 import { LanguageService } from '../../core/services/language.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { NAVIGATION_ITEMS } from '../../data/portfolio.data';
@@ -8,7 +8,7 @@ import { NAVIGATION_ITEMS } from '../../data/portfolio.data';
   standalone: true,
   templateUrl: './header.component.html',
   styleUrl: './header.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HeaderComponent {
   protected readonly navigationItems = NAVIGATION_ITEMS;
@@ -16,13 +16,14 @@ export class HeaderComponent {
 
   constructor(
     protected readonly language: LanguageService,
-    protected readonly theme: ThemeService
+    protected readonly theme: ThemeService,
   ) {}
 
   protected toggleMenu(): void {
     this.menuOpen.update((value) => !value);
   }
 
+  @HostListener('document:keydown.escape')
   protected closeMenu(): void {
     this.menuOpen.set(false);
   }

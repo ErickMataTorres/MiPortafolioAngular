@@ -1,57 +1,53 @@
-<header class="site-header">
-  <div class="container header-shell">
-    <a class="brand" href="#inicio" (click)="closeMenu()" aria-label="Ir al inicio">
-      <span class="brand-mark">EM</span>
-      <span class="brand-copy">
-        <strong>Erick Mata Torres</strong>
-        <small>{{ language.current() === 'es' ? 'Desarrollador de Software' : 'Software Developer' }}</small>
-      </span>
+<header>
+  @let es = language.current() === 'es';
+  <div class="container bar">
+    <a class="brand" href="#inicio" (click)="closeMenu()">
+      <svg viewBox="0 0 36 32" aria-hidden="true">
+        <path fill="currentColor" d="M8 2h28l-4 7H4zM5 13h23l-4 6H1zm-1 10h28l-4 7H0z" />
+      </svg>
+      Erick Mata Torres
     </a>
-
-    <button
-      type="button"
-      class="menu-button"
-      (click)="toggleMenu()"
-      [attr.aria-expanded]="menuOpen()"
-      aria-controls="main-navigation"
-      [attr.aria-label]="language.current() === 'es' ? 'Abrir menú' : 'Open menu'"
-    >
-      <span></span><span></span><span></span>
-    </button>
-
-    <nav
-      id="main-navigation"
-      class="navigation"
-      [class.navigation--open]="menuOpen()"
-      [attr.aria-label]="language.current() === 'es' ? 'Navegación principal' : 'Main navigation'"
-    >
+    <nav id="main-nav" [class.open]="menuOpen()" [attr.aria-label]="es ? 'Navegación' : 'Navigation'">
       @for (item of navigationItems; track item.id) {
-        <a [href]="'#' + item.id" (click)="closeMenu()">
-          {{ language.text(item.label) }}
-        </a>
+        <a [href]="'#' + item.id" (click)="closeMenu()">{{ language.text(item.label) }}</a>
       }
-
-      <div class="header-actions">
-        <button
-          type="button"
-          class="icon-button language-button"
-          (click)="language.toggle()"
-          [attr.aria-label]="language.current() === 'es' ? 'Cambiar a inglés' : 'Switch to Spanish'"
-          [title]="language.current() === 'es' ? 'Cambiar a inglés' : 'Cambiar a español'"
-        >
-          {{ language.current() === 'es' ? 'EN' : 'ES' }}
-        </button>
-
-        <button
-          type="button"
-          class="icon-button"
-          (click)="theme.toggle()"
-          [attr.aria-label]="language.current() === 'es' ? 'Cambiar tema' : 'Change theme'"
-          [title]="language.current() === 'es' ? 'Cambiar tema' : 'Change theme'"
-        >
-          {{ theme.current() === 'dark' ? '☀' : '☾' }}
-        </button>
-      </div>
     </nav>
+    <div class="actions">
+      <button
+        class="lang"
+        (click)="language.toggle()"
+        [attr.aria-label]="es ? 'Switch to English' : 'Cambiar a español'"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9.5" />
+          <ellipse cx="12" cy="12" rx="4" ry="9.5" />
+          <path d="M2.5 12h19" />
+        </svg>
+        {{ es ? 'EN' : 'ES' }}
+      </button>
+      <button (click)="theme.toggle()" [attr.aria-label]="es ? 'Cambiar tema' : 'Change theme'">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          @if (theme.current() === 'light') {
+            <path d="M20.4 14.4A9 9 0 0 1 9.6 3.6a9 9 0 1 0 10.8 10.8Z" />
+          } @else {
+            <circle cx="12" cy="12" r="4" />
+            <path
+              d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19m0-14-1.4 1.4M6.4 17.6 5 19"
+            />
+          }
+        </svg>
+      </button>
+      <button
+        class="menu"
+        (click)="toggleMenu()"
+        aria-controls="main-nav"
+        [attr.aria-expanded]="menuOpen()"
+        [attr.aria-label]="es ? 'Menú' : 'Menu'"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path [attr.d]="menuOpen() ? 'M5 5l14 14M19 5 5 19' : 'M3 6h18M3 12h18M3 18h18'" />
+        </svg>
+      </button>
+    </div>
   </div>
 </header>

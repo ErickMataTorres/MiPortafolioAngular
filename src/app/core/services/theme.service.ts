@@ -16,7 +16,11 @@ export class ThemeService {
     effect(() => {
       const theme = this.themeSignal();
       this.document.documentElement.dataset['theme'] = theme;
-      localStorage.setItem(THEME_STORAGE_KEY, theme);
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch {
+        /* Storage is optional. */
+      }
     });
   }
 
@@ -25,15 +29,12 @@ export class ThemeService {
   }
 
   private resolveInitialTheme(): ThemeMode {
-    if (typeof localStorage === 'undefined') {
-      return 'dark';
+    try {
+      const saved = localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'dark' || saved === 'light') return saved;
+    } catch {
+      /* Follow system preferences. */
     }
-
-    const storedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-    if (storedTheme === 'light' || storedTheme === 'dark') {
-      return storedTheme;
-    }
-
-    return window.matchMedia?.('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 }

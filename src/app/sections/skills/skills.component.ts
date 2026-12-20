@@ -7,7 +7,7 @@ import { SKILL_GROUPS } from '../../data/portfolio.data';
   standalone: true,
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SkillsComponent {
   protected readonly skillGroups = SKILL_GROUPS;

@@ -7,7 +7,7 @@ import { EXPERIENCES } from '../../data/portfolio.data';
   standalone: true,
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ExperienceComponent {
   protected readonly experiences = EXPERIENCES;

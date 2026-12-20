@@ -15,15 +15,26 @@ export class LanguageService {
     effect(() => {
       const language = this.languageSignal();
       this.document.documentElement.lang = language;
+      this.document.title =
+        language === 'es'
+          ? 'Erick Mata Torres | Desarrollador Full Stack .NET y Angular'
+          : 'Erick Mata Torres | Full Stack Developer .NET and Angular';
 
-      if (typeof localStorage !== 'undefined') {
+      try {
         localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
+      } catch {
+        /* Storage is optional. */
       }
     });
   }
 
   setLanguage(language: LanguageCode): void {
     this.languageSignal.set(language);
+    const link = new URL(this.document.URL);
+    if (link.protocol === 'https:' || link.protocol === 'http:') {
+      link.searchParams.set('lang', language);
+      history.replaceState(history.state, '', link);
+    }
   }
 
   toggle(): void {
@@ -35,11 +46,12 @@ export class LanguageService {
   }
 
   private resolveInitialLanguage(): LanguageCode {
-    if (typeof localStorage === 'undefined') {
+    const requested = new URL(this.document.URL).searchParams.get('lang');
+    if (requested === 'es' || requested === 'en') return requested;
+    try {
+      return localStorage.getItem(LANGUAGE_STORAGE_KEY) === 'en' ? 'en' : 'es';
+    } catch {
       return 'es';
     }
-
-    const storedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    return storedLanguage === 'en' ? 'en' : 'es';
   }
 }

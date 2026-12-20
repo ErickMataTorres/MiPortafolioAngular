@@ -1,134 +1,104 @@
-<section id="inicio" class="hero section">
-  <div class="hero-orb hero-orb--one" aria-hidden="true"></div>
-  <div class="hero-orb hero-orb--two" aria-hidden="true"></div>
-
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <span class="eyebrow">
-        <span class="status-dot"></span>
-        {{
-        language.current() === 'es'
-        ? 'Disponible para oportunidades de desarrollo de software'
-        : 'Open to software development opportunities'
-        }}
-      </span>
-
-      <h1>
-        {{
-        language.current() === 'es'
-        ? 'Convierto procesos reales en soluciones digitales.'
-        : 'I turn real processes into digital solutions.'
-        }}
-      </h1>
-
-      <p class="hero-role">
-        {{
-        language.current() === 'es'
-        ? 'Desarrollador Full Stack · C# · .NET · Angular · SQL · Automatización'
-        : 'Full Stack Developer · C# · .NET · Angular · SQL · Automation'
-        }}
-      </p>
-
-      <p class="hero-summary">
-        {{
-        language.current() === 'es'
-        ? 'Soy Erick Mata Torres, Licenciado en Sistemas Computacionales y Supervisor de Aseguranza con experiencia
-        construyendo aplicaciones web, sistemas de escritorio, bases de datos y automatizaciones que mejoran el control,
-        la trazabilidad y la productividad.'
-        : 'I am Erick Mata Torres, a Computer Systems graduate and Quality Assurance Supervisor with experience building
-        web applications, desktop systems, databases, and automations that improve control, traceability, and
-        productivity.'
-        }}
-      </p>
-
-      <div class="hero-actions">
-        <a class="button button--primary" href="#proyectos">
-          {{ language.current() === 'es' ? 'Explorar proyectos' : 'Explore projects' }}
-          <span aria-hidden="true">→</span>
-        </a>
-
-        <a class="button button--secondary" href="#contacto">
-          {{ language.current() === 'es' ? 'Contactarme' : 'Contact me' }}
-        </a>
-
-        <a class="button button--secondary" [href]="
-    language.current() === 'es'
-      ? 'assets/documents/Erick-Mata-Torres-CV-Desarrollador-Software-ES.pdf'
-      : 'assets/documents/Erick-Mata-Torres-CV-Software-Developer-EN.pdf'
-  " [attr.download]="
-    language.current() === 'es'
-      ? 'Erick-Mata-Torres-CV-Desarrollador-Software-ES.pdf'
-      : 'Erick-Mata-Torres-CV-Software-Developer-EN.pdf'
-  ">
-          {{
-          language.current() === 'es'
-          ? 'Descargar CV'
-          : 'Download résumé'
-          }}
-        </a>
-
-        <a class="button button--secondary" [href]="
-    language.current() === 'es'
-      ? 'assets/documents/Erick-Mata-Torres-CV-ATS-ES.pdf'
-      : 'assets/documents/Erick-Mata-Torres-CV-ATS-EN.pdf'
-  " [attr.download]="
-    language.current() === 'es'
-      ? 'Erick-Mata-Torres-CV-ATS-ES.pdf'
-      : 'Erick-Mata-Torres-CV-ATS-EN.pdf'
-  ">
-          {{
-          language.current() === 'es'
-          ? 'Descargar CV ATS'
-          : 'Download ATS résumé'
-          }}
-        </a>
-
-      </div>
-
-      <div class="metrics" aria-label="Resumen profesional">
-        @for (metric of metrics; track metric.value) {
-        <article class="metric-card">
-          <strong>{{ metric.value }}</strong>
-          <span>{{ language.text(metric.label) }}</span>
-        </article>
-        }
-      </div>
+@let es = language.current() === 'es';
+@let docs = files[language.current()];
+<section id="inicio" class="container hero">
+  <div class="copy">
+    <div class="available">
+      <i></i>{{ es ? 'Disponible para trabajo remoto' : 'Open to remote work' }}
     </div>
-
-    <aside class="profile-card">
-      <div class="profile-image-shell">
-        <img src="assets/images/profile.webp" alt="Fotografía profesional de Erick Mata Torres" width="520"
-          height="520">
-        <span class="profile-status">
-          <span></span>
-          {{ language.current() === 'es' ? 'Guasave, Sinaloa' : 'Guasave, Sinaloa' }}
-        </span>
-      </div>
-
-      <div class="profile-card-copy">
-        <span class="card-label">{{ language.current() === 'es' ? 'Perfil actual' : 'Current profile' }}</span>
-        <h2>Erick Mata Torres</h2>
-        <p>
-          {{
-          language.current() === 'es'
-          ? 'Perfil técnico con experiencia operativa, liderazgo progresivo y enfoque en sistemas empresariales.'
-          : 'Technical profile with operational experience, progressive leadership, and a focus on business systems.'
-          }}
-        </p>
-
-        <div class="code-window" aria-label="Resumen técnico">
-          <div class="code-window-bar" aria-hidden="true">
-            <span></span><span></span><span></span>
-          </div>
-          <code>
-            <span class="code-keyword">const</span> profile = {{ '{' }}<br>
-            &nbsp;&nbsp;focus: <span class="code-string">'useful software'</span>,<br>
-            &nbsp;&nbsp;stack: [<span class="code-string">'C#'</span>, <span class="code-string">'Angular'</span>, <span class="code-string">'SQL'</span>],<br>
-            &nbsp;&nbsp;mindset: <span class="code-string">'continuous improvement'</span><br>
-            {{ '}' }};
-          </code>
-        </div>
-      </div>
-    </aside>
+    <h1>
+      {{ es ? 'Desarrollador' : 'Full Stack' }}<br /><span>{{ es ? 'Full Stack' : 'Developer' }}.</span>
+    </h1>
+    <p>
+      {{
+        es
+          ? 'Soy Erick Mata Torres. En Contec desarrollo software interno para los equipos de planta. Trabajo con '
+          : 'I’m Erick Mata Torres. I build internal software for plant teams at Contec. I use '
+      }}<strong>.NET</strong> {{ es ? 'y' : 'and' }} <strong>Angular</strong
+      >{{
+        es
+          ? ' para automatizar inspecciones, certificaciones y reportes.'
+          : ' to automate inspections, certification tracking and reporting.'
+      }}
+    </p>
+    <div class="row downloads">
+      <a class="btn primary" href="#proyectos"
+        >{{ es ? 'Ver proyectos' : 'View projects'
+        }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-7-7 7 7 7-7" /></svg
+      ></a>
+      @for (
+        item of [
+          { name: docs.visual, label: es ? 'CV visual' : 'Résumé' },
+          { name: docs.ats, label: es ? 'CV ATS' : 'ATS résumé' },
+        ];
+        track item.name
+      ) {
+        <a
+          class="btn"
+          [href]="'assets/documents/' + item.name"
+          [attr.download]="item.name"
+          [attr.aria-label]="(es ? 'Descargar ' : 'Download ') + item.label"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5" /></svg
+          >{{ item.label }}
+        </a>
+      }
+    </div>
+    <div class="row social">
+      <a class="small-link" [href]="github" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      <a class="small-link" [href]="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <span class="place"
+        ><svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+          <circle cx="12" cy="10" r="2.5" /></svg
+        >Los Mochis, Sinaloa</span
+      >
+    </div>
+  </div>
+  <div class="visual">
+    <div class="plot">
+      <canvas
+        #sculpture
+        [title]="
+          es
+            ? 'Nudo de trébol dibujado con TypeScript y Canvas. Gíralo con el mouse o las flechas.'
+            : 'Trefoil knot drawn with TypeScript and Canvas. Drag or use the arrow keys.'
+        "
+        width="980"
+        height="980"
+        tabindex="0"
+        role="img"
+        [attr.aria-label]="
+          es
+            ? 'Nudo 3D. Arrastra o usa las flechas para girar.'
+            : '3D knot. Drag or use the arrow keys to rotate.'
+        "
+        (pointerdown)="start($event)"
+        (pointermove)="rotate($event)"
+        (lostpointercapture)="end()"
+        (keydown.arrowleft)="turn(-0.18, 0); $event.preventDefault()"
+        (keydown.arrowright)="turn(0.18, 0); $event.preventDefault()"
+        (keydown.arrowup)="turn(0, -0.18); $event.preventDefault()"
+        (keydown.arrowdown)="turn(0, 0.18); $event.preventDefault()"
+      ></canvas>
+      <i></i><i></i><i></i><i></i>
+    </div>
+    <div class="controls">
+      <button (click)="turn(0.35, 0.16)" [attr.aria-label]="es ? 'Girar modelo' : 'Rotate model'">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 7C4 8 2 10 2 12c0 3 5 5 10 5s10-2 10-5c0-2-2-4-6-5M5 5l4 2-2 4" />
+        </svg>
+        {{ es ? 'Nudo 3D · Arrastra para girar' : '3D knot · Drag to rotate' }}
+      </button>
+      <button
+        (click)="reset()"
+        [attr.aria-label]="es ? 'Restablecer vista' : 'Reset view'"
+        [title]="es ? 'Restablecer vista' : 'Reset view'"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9a8 8 0 1 1 .5 7M4 4v5h5" />
+        </svg>
+      </button>
+    </div>
   </div>
 </section>
