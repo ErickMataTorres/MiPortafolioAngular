@@ -1,4 +1,6 @@
+import { isPlatformBrowser } from '@angular/common';
 import {
+  PLATFORM_ID,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -31,6 +33,7 @@ export class HeroComponent {
   private drag?: { x: number; y: number; id: number };
 
   constructor() {
+    if (!isPlatformBrowser(inject(PLATFORM_ID))) return;
     const inView = signal(false);
     const resolution = signal(800);
     effect((onCleanup) => {

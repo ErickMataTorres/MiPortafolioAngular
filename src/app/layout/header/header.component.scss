@@ -24,6 +24,7 @@ header {
 .brand,
 nav,
 .actions,
+.lang,
 button {
   display: flex;
   align-items: center;
@@ -56,6 +57,7 @@ nav a:hover {
 .actions {
   gap: 9px;
 }
+.lang,
 button {
   height: 40px;
   min-width: 40px;
@@ -65,6 +67,7 @@ button {
   font-weight: 700;
   font-size: 14px;
 }
+.lang:hover,
 button:hover {
   background: var(--fill);
 }
@@ -117,6 +120,7 @@ button:hover {
   .lang svg {
     display: none;
   }
+  .lang,
   button {
     min-width: 36px;
   }

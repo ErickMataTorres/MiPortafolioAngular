@@ -6,6 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Desarrollador Full Stack en Los Mochis, México. Proyectos en C#, .NET, Angular y SQL para calidad, automatización y aplicaciones de negocio. CV en español e inglés.">
   <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply the theme before the static page paints, even on a slow connection.
+    let theme;
+    try { theme = localStorage.getItem('portfolio-theme'); } catch {}
+    if (theme !== 'dark' && theme !== 'light') {
+      theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    document.documentElement.dataset.theme = theme;
+  </script>
   <meta property="og:type" content="website">
   <meta property="og:title" content="Erick Mata Torres | Desarrollador Full Stack .NET y Angular">
   <meta property="og:description" content="Desarrollador Full Stack en Los Mochis, México. Proyectos en C#, .NET, Angular y SQL para calidad, automatización y aplicaciones de negocio. CV en español e inglés.">
@@ -16,14 +25,23 @@
   <meta property="og:image:alt" content="Retrato de Erick Mata Torres">
   <meta name="twitter:card" content="summary">
   <link rel="canonical" href="https://aprogramador.netlify.app/">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate" hreflang="es" href="https://aprogramador.netlify.app/">
+  <link rel="alternate" hreflang="en" href="https://aprogramador.netlify.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://aprogramador.netlify.app/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Person","name":"Erick Mata Torres","url":"https://aprogramador.netlify.app/","jobTitle":"Desarrollador Full Stack","address":{"@type":"PostalAddress","addressLocality":"Los Mochis","addressRegion":"Sinaloa","addressCountry":"MX"},"sameAs":["https://www.linkedin.com/in/erickmatatorres/","https://github.com/ErickMataTorres"],"knowsAbout":["C#",".NET","Angular","SQL Server","PostgreSQL"]}
   </script>
 </head>
 <body>
   <app-root></app-root>
-  <noscript><h1>Erick Mata Torres</h1><p>Desarrollador Full Stack .NET y Angular · Los Mochis, México</p>
-  <a href="assets/documents/Erick-Mata-Torres-CV-ATS-ES.pdf">CV en español</a> · <a href="assets/documents/Erick-Mata-Torres-CV-ATS-EN.pdf">English résumé</a> · <a href="mailto:AProgramador102@outlook.com">Contacto</a></noscript>
+  <noscript>
+    <style>
+      app-hero .visual, app-header button, app-contact form,
+      app-projects .filters, app-projects .all, app-projects h3 span { display: none !important; }
+      app-projects h3 button { pointer-events: none; }
+      app-hero .hero, app-contact .contact { grid-template-columns: 1fr; }
+    </style>
+  </noscript>
 </body>
 </html>

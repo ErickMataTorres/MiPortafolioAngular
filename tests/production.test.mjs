@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import { legacyLanguageUrl } from '../src/app/core/language-url.ts';
+import { PROJECTS } from '../src/app/data/portfolio.data.ts';
 
 const site = 'dist/MiPortafolioAngular/browser';
 const read = (name) => readFileSync(join(site, name), 'utf8');
@@ -14,8 +16,8 @@ test('The site uses the portfolio domain and provides Spanish and English links 
   const domain = 'https://aprogramador.netlify.app/';
   for (const file of ['robots.txt', 'sitemap.xml', 'index.html'])
     assert.ok(read(file).includes(domain));
-  for (const lang of ['ES', 'EN'])
-    assert.ok(read('index.html').includes('CV-ATS-' + lang + '.pdf'));
+  assert.ok(read('index.html').includes('CV-ATS-ES.pdf'));
+  assert.ok(read('en/index.html').includes('CV-ATS-EN.pdf'));
   assert.doesNotMatch(scripts, /Guasave|TU-DOMINIO/);
 });
 
@@ -75,8 +77,8 @@ test('Only the four résumés are shipped as documents and no release inputs lea
     [],
   );
   assert.deepEqual(
-    files.filter((path) => /\.html$/i.test(path)),
-    ['index.html'],
+    files.filter((path) => /\.html$/i.test(path)).sort(),
+    [join('en', 'index.html'), 'index.html'],
   );
 });
 
@@ -123,4 +125,86 @@ test('Netlify preserves the build and SPA route and configures security headers'
     'Referrer-Policy = "strict-origin-when-cross-origin"',
     'Permissions-Policy = "camera=(), microphone=(), geolocation=()"',
   ]) assert.ok(config.includes(expected), expected);
+});
+
+const domain = 'https://aprogramador.netlify.app/';
+const languages = {
+  es: { path: '', locale: 'es_MX', title: 'Desarrollador Full Stack .NET y Angular' },
+  en: { path: 'en/', locale: 'en_US', title: 'Full Stack Developer .NET and Angular' },
+};
+
+for (const [lang, { path, locale, title }] of Object.entries(languages)) {
+  const html = read(path + 'index.html');
+  const other = lang === 'es' ? 'en' : 'es';
+
+  test(lang + ' HTML has localized metadata and reciprocal language links', () => {
+    assert.ok(html.includes('<html lang="' + lang + '"'));
+    assert.equal(html.match(/rel="canonical"/g)?.length, 1);
+    assert.ok(html.includes('rel="canonical" href="' + domain + path + '"'));
+    assert.equal(html.match(/rel="alternate" hreflang=/g)?.length, 3);
+    for (const [code, suffix] of [['es', ''], ['en', 'en/'], ['x-default', '']]) {
+      assert.ok(html.includes('hreflang="' + code + '" href="' + domain + suffix + '"'));
+    }
+    const pageTitle = 'Erick Mata Torres | ' + title;
+    const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(description.startsWith(lang === 'es' ? 'Desarrollador Full Stack' : 'Full Stack Developer'));
+    assert.ok(html.includes('<title>' + pageTitle + '</title>'));
+    for (const [key, value] of Object.entries({
+      title: pageTitle,
+      description,
+      url: domain + path,
+      locale,
+      'locale:alternate': languages[other].locale,
+      'image:alt': (lang === 'es' ? 'Retrato de ' : 'Portrait of ') + 'Erick Mata Torres',
+    })) {
+      assert.ok(html.includes('property="og:' + key + '" content="' + value + '"'), key);
+    }
+    const person = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1]);
+    assert.equal(person['@type'], 'Person');
+    assert.equal(person.url, domain);
+    assert.equal(person.name, 'Erick Mata Torres');
+  });
+
+  test(lang + ' prerender includes portfolio content, navigation and working asset paths', () => {
+    const body = html.split('<app-root')[1].split('</app-root>')[0];
+    assert.ok(body.includes(lang === 'es' ? 'Desarrollo asistido por IA' : 'AI-assisted development'));
+    assert.ok(body.includes(lang === 'es' ? 'Supervisor Administrativo de Aseguranza' : 'Administrative Supervisor, Quality Assurance'));
+    assert.ok(body.includes('href="/' + languages[other].path + '" hreflang="' + other + '"'));
+    assert.equal(PROJECTS.length, 14);
+    assert.equal(new Set(PROJECTS.map((project) => project.slug)).size, 14);
+    for (const project of PROJECTS) {
+      assert.ok(scripts.includes(project.slug), project.slug);
+      if (project.example) assert.ok(body.includes(project.title[lang]), project.slug);
+    }
+    assert.equal(PROJECTS.filter((project) => project.example).length, 4);
+    assert.ok(body.includes('12.0%'));
+    const downloads = [...body.matchAll(/href="(\/assets\/documents\/[^"]+\.pdf)"/g)];
+    assert.equal(downloads.length, 2);
+    for (const [, url] of downloads) assert.ok(url.endsWith('-' + lang.toUpperCase() + '.pdf'));
+    for (const [, url] of html.matchAll(/(?:src|href)="([^"]+\.(?:js|css|svg|woff|webp|pdf))"/g)) {
+      assert.ok(url.startsWith('/'), url);
+      assert.ok(readFileSync(join(site, url)).length > 0, url);
+    }
+  });
+}
+
+test('Legacy language URLs normalize once and preserve other parameters and fragments', () => {
+  for (const [from, to] of [
+    ['?lang=es', ''],
+    ['?lang=en', 'en/'],
+    ['en/?lang=es', ''],
+    ['?lang=en&ref=cv#proyectos', 'en/?ref=cv#proyectos'],
+  ]) {
+    const destination = legacyLanguageUrl(new URL(domain + from));
+    assert.equal(destination.href, domain + to);
+    assert.equal(legacyLanguageUrl(destination), null);
+  }
+  assert.equal(legacyLanguageUrl(new URL(domain + '?lang=unknown')), null);
+});
+
+test('Sitemap and robots expose both canonical pages', () => {
+  const urls = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+  assert.deepEqual(urls, [domain, domain + 'en/']);
+  assert.ok(read('robots.txt').includes('Sitemap: ' + domain + 'sitemap.xml'));
+  assert.match(read('robots.txt'), /^Allow: \/$/m);
 });

@@ -18,9 +18,10 @@
       }
     </nav>
     <div class="actions">
-      <button
+      <a
         class="lang"
-        (click)="language.toggle()"
+        [href]="es ? '/en/' : '/'"
+        [attr.hreflang]="es ? 'en' : 'es'"
         [attr.aria-label]="es ? 'EN · Cambiar a inglés' : 'ES · Switch to Spanish'"
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -29,7 +30,7 @@
           <path d="M2.5 12h19" />
         </svg>
         {{ es ? 'EN' : 'ES' }}
-      </button>
+      </a>
       <button (click)="theme.toggle()" [attr.aria-label]="es ? 'Cambiar tema' : 'Change theme'">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           @if (theme.current() === 'light') {

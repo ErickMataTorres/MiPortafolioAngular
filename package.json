@@ -6,8 +6,8 @@
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
-    "build": "ng build",
-    "build:production": "ng build --configuration production",
+    "build": "ng build && node scripts/finalize-static.mjs",
+    "build:production": "ng build --configuration production && node scripts/finalize-static.mjs",
     "watch": "ng build --watch --configuration development"
   },
   "dependencies": {
@@ -23,6 +23,9 @@
     "@angular/build": "22.3.2",
     "@angular/cli": "22.3.2",
     "@angular/compiler-cli": "22.3.4",
+    "@angular/platform-server": "22.3.4",
+    "@angular/router": "22.3.4",
+    "@angular/ssr": "22.3.2",
     "typescript": "~6.0.0"
   }
 }
