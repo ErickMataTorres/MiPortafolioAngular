@@ -7,6 +7,10 @@ const LANGUAGE_STORAGE_KEY = 'portfolio-language';
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
+  private readonly description = this.document.querySelector<HTMLMetaElement>(
+    'meta[name="description"]',
+  );
+  private readonly spanishDescription = this.description?.content ?? '';
   private readonly languageSignal = signal<LanguageCode>(this.resolveInitialLanguage());
 
   readonly current = this.languageSignal.asReadonly();
@@ -19,6 +23,21 @@ export class LanguageService {
         language === 'es'
           ? 'Erick Mata Torres | Desarrollador Full Stack .NET y Angular'
           : 'Erick Mata Torres | Full Stack Developer .NET and Angular';
+
+      const description =
+        language === 'es'
+          ? this.spanishDescription
+          : 'Full Stack Developer in Los Mochis, Mexico. C#, .NET, Angular and SQL projects for manufacturing, automation and business. Résumés in English and Spanish.';
+      if (this.description) this.description.content = description;
+      for (const [property, content] of Object.entries({
+        'og:title': this.document.title,
+        'og:description': description,
+        'og:locale': language === 'es' ? 'es_MX' : 'en_US',
+      })) {
+        this.document
+          .querySelector('meta[property="' + property + '"]')
+          ?.setAttribute('content', content);
+      }
 
       try {
         localStorage.setItem(LANGUAGE_STORAGE_KEY, language);

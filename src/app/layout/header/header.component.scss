@@ -9,6 +9,17 @@ header {
   border-bottom: 1px solid var(--stroke);
   backdrop-filter: blur(14px);
 }
+.skip {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 12px;
+  background: var(--panel);
+  transform: translateY(-160%);
+}
+.skip:focus {
+  transform: none;
+}
 .bar,
 .brand,
 nav,

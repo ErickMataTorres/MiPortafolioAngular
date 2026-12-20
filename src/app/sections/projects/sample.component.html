@@ -28,11 +28,12 @@
           <label
             >{{ es ? 'Avanzar días' : 'Days forward' }} +{{ shift()
             }}<input
+              #shiftInput
               type="range"
               min="0"
               max="130"
               [value]="shift()"
-              (input)="shift.set(+$any($event.target).value)"
+              (input)="shift.set(shiftInput.valueAsNumber)"
           /></label>
         }
       }
@@ -56,11 +57,12 @@
           <label
             >{{ es ? 'Defectos en A' : 'Defects on A' }} · {{ defects()
             }}<input
+              #defectsInput
               type="range"
               min="0"
               max="16"
               [value]="defects()"
-              (input)="defects.set(+$any($event.target).value)"
+              (input)="defects.set(defectsInput.valueAsNumber)"
           /></label>
         }
       }

@@ -12,8 +12,10 @@ const scripts = readdirSync(site)
 
 test('The site uses the portfolio domain and provides Spanish and English links without JavaScript', () => {
   const domain = 'https://aprogramador.netlify.app/';
-  for (const file of ['robots.txt', 'sitemap.xml', 'index.html']) assert.ok(read(file).includes(domain));
-  for (const lang of ['ES', 'EN']) assert.ok(read('index.html').includes('CV-ATS-' + lang + '.pdf'));
+  for (const file of ['robots.txt', 'sitemap.xml', 'index.html'])
+    assert.ok(read(file).includes(domain));
+  for (const lang of ['ES', 'EN'])
+    assert.ok(read('index.html').includes('CV-ATS-' + lang + '.pdf'));
   assert.doesNotMatch(scripts, /Guasave|TU-DOMINIO/);
 });
 
@@ -51,4 +53,29 @@ test('Both languages cover the October promotion and AI-assisted development', (
 test('Downloads stay separate from the initial JavaScript bundle', () => {
   assert.doesNotMatch(scripts, /data:application\/pdf;base64/);
   assert.ok(Buffer.byteLength(scripts) < 300000);
+});
+
+test('Structured data identifies the owner and uses the canonical portfolio URL', () => {
+  const html = read('index.html');
+  const person = JSON.parse(
+    html.match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1],
+  );
+  assert.equal(person['@type'], 'Person');
+  assert.equal(person.name, 'Erick Mata Torres');
+  assert.equal(person.url, 'https://aprogramador.netlify.app/');
+  assert.ok(html.includes('rel="canonical" href="' + person.url + '"'));
+  assert.ok(person.sameAs.includes('https://github.com/ErickMataTorres'));
+});
+
+test('Only the four résumés are shipped as documents and no release inputs leak into the build', () => {
+  const files = readdirSync(site, { recursive: true });
+  assert.equal(files.filter((path) => /\.pdf$/i.test(path)).length, 4);
+  assert.deepEqual(
+    files.filter((path) => /\.(docx?|zip|patch|bundle|map)$/i.test(path)),
+    [],
+  );
+  assert.deepEqual(
+    files.filter((path) => /\.html$/i.test(path)),
+    ['index.html'],
+  );
 });

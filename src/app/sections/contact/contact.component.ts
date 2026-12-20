@@ -27,6 +27,9 @@ export class ContactComponent {
   constructor(protected readonly language: LanguageService) {}
 
   protected sendMessage(form: NgForm): void {
+    for (const key of ['name', 'email', 'message'] as const) {
+      form.controls[key].setValue(this.model[key].trim());
+    }
     if (form.invalid) {
       form.control.markAllAsTouched();
       return;

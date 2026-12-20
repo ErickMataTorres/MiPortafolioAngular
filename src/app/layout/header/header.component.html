@@ -1,5 +1,6 @@
-<header>
+<header #bar (keydown.escape)="closeMenu(true)" (focusout)="onFocusOut($event, bar)">
   @let es = language.current() === 'es';
+  <a class="skip" href="#content">{{ es ? 'Saltar al contenido' : 'Skip to content' }}</a>
   <div class="container bar">
     <a class="brand" href="#inicio" (click)="closeMenu()">
       <svg viewBox="0 0 36 32" aria-hidden="true">
@@ -7,16 +8,20 @@
       </svg>
       Erick Mata Torres
     </a>
-    <nav id="main-nav" [class.open]="menuOpen()" [attr.aria-label]="es ? 'Navegación' : 'Navigation'">
+    <nav
+      id="main-nav"
+      [class.open]="menuOpen()"
+      [attr.aria-label]="es ? 'Navegación' : 'Navigation'"
+    >
       @for (item of navigationItems; track item.id) {
-        <a [href]="'#' + item.id" (click)="closeMenu()">{{ language.text(item.label) }}</a>
+        <a #navLink [href]="'#' + item.id" (click)="closeMenu()">{{ language.text(item.label) }}</a>
       }
     </nav>
     <div class="actions">
       <button
         class="lang"
         (click)="language.toggle()"
-        [attr.aria-label]="es ? 'Switch to English' : 'Cambiar a español'"
+        [attr.aria-label]="es ? 'EN · Cambiar a inglés' : 'ES · Switch to Spanish'"
       >
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="12" cy="12" r="9.5" />
@@ -38,6 +43,7 @@
         </svg>
       </button>
       <button
+        #menuTrigger
         class="menu"
         (click)="toggleMenu()"
         aria-controls="main-nav"

@@ -12,25 +12,30 @@ function path(t: number): Vec {
   const r = 1.72 + 0.76 * cos(3 * t);
   return [r * cos(2 * t), r * sin(2 * t), 1.06 * sin(3 * t)];
 }
-const mesh: Vec[] = [];
-for (let i = 0; i < segments; i++) {
-  const t = (i * PI * 2) / segments,
-    p = path(t),
-    q = path(t + 0.001);
-  const forward = unit([q[0] - p[0], q[1] - p[1], q[2] - p[2]]);
-  const right = unit(cross(forward, [0, 0, 1])),
-    up = cross(forward, right);
-  for (let j = 0; j < sides; j++) {
-    const a = (2 * PI * j) / sides;
-    mesh.push(p.map((c, k) => c + 0.69 * (cos(a) * right[k] + sin(a) * up[k])) as Vec);
+function createGeometry() {
+  const mesh: Vec[] = [];
+  for (let i = 0; i < segments; i++) {
+    const t = (i * PI * 2) / segments,
+      p = path(t),
+      q = path(t + 0.001);
+    const forward = unit([q[0] - p[0], q[1] - p[1], q[2] - p[2]]);
+    const right = unit(cross(forward, [0, 0, 1])),
+      up = cross(forward, right);
+    for (let j = 0; j < sides; j++) {
+      const a = (2 * PI * j) / sides;
+      mesh.push(p.map((c, k) => c + 0.69 * (cos(a) * right[k] + sin(a) * up[k])) as Vec);
+    }
   }
+  // Keep the same longitudinal grooves at both resolutions. Skip alternate rings during a drag.
+  const projected = mesh.map((): Vec => [0, 0, 0]);
+  const depths = new Float32Array(mesh.length);
+  const visible: number[] = [];
+  const nextSide = mesh.map((_, i) => ((i + 1) % sides === 0 ? i - sides + 1 : i + 1));
+  const shade = mesh.map((_, i) => sin((i * 2 * PI) / sides) * 0.11);
+  return { mesh, projected, depths, visible, nextSide, shade };
 }
-// Keep the same longitudinal grooves at both resolutions. Skip alternate rings during a drag.
-const projected = mesh.map((): Vec => [0, 0, 0]);
-const depths = new Float32Array(mesh.length);
-const visible: number[] = [];
-const nextSide = mesh.map((_, i) => ((i + 1) % sides === 0 ? i - sides + 1 : i + 1));
-const shade = mesh.map((_, i) => sin((i * 2 * PI) / sides) * 0.11);
+// Avoid allocating the geometry when the visitor starts below the hero.
+let geometry: ReturnType<typeof createGeometry> | undefined;
 function palette(dark: boolean) {
   return Array.from({ length: 128 }, (_, n) => {
     const light = n / 127,
@@ -52,6 +57,7 @@ export function draw(
 ): void {
   const ctx = canvas.getContext('2d');
   if (!ctx) return;
+  const { mesh, projected, depths, visible, nextSide, shade } = (geometry ??= createGeometry());
   const size = canvas.width,
     stride = moving ? 2 * sides : sides;
   const cy = cos(yaw),
