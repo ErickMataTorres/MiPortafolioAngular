@@ -6,9 +6,9 @@
         <div class="kicker">{{ es ? 'Portafolio' : 'Portfolio' }}</div>
         <h2>{{ es ? 'Proyectos' : 'Projects' }}</h2>
       </div>
-      <div class="filters" role="group" [attr.aria-label]="es ? 'Filtrar proyectos' : 'Filter projects'">
+      <div #filterGroup class="filters" role="group" [attr.aria-label]="es ? 'Filtrar proyectos' : 'Filter projects'">
         @for (f of filters; track f.id) {
-          <button [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+          <button [attr.data-filter]="f.id" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
             {{ f[language.current()] }}{{ f.id === 'all' ? ' (' + total + ')' : '' }}
           </button>
         }
@@ -38,7 +38,7 @@
       }
     </div>
     @if (filter() === 'featured') {
-      <button class="btn all" (click)="filter.set('all')">
+      <button class="btn all" (click)="showAll(filterGroup)">
         {{ es ? 'Ver los ' + total + ' proyectos' : 'View all ' + total + ' projects' }} <span>↓</span>
       </button>
     }
@@ -73,7 +73,7 @@
       @if (item.example) {
         <h3>{{ es ? 'Prueba la lógica' : 'Try the logic' }}</h3>
         <p class="notice">
-          {{ es ? 'Ejemplo interactivo con datos ficticios.' : 'Interactive example with sample data.' }}
+          {{ es ? 'Ejemplo interactivo con datos ficticios.' : 'Interactive example with fictional data.' }}
         </p>
         <app-sample [kind]="item.example" [interactive]="true" />
       }

@@ -2,6 +2,8 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  Injector,
+  afterNextRender,
   computed,
   inject,
   signal,
@@ -23,6 +25,7 @@ type Filter = 'featured' | 'all' | ProjectCategory;
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProjectsComponent {
+  private readonly injector = inject(Injector);
   protected readonly language = inject(LanguageService);
   protected readonly github = GITHUB;
   protected readonly filters = [
@@ -43,9 +46,20 @@ export class ProjectsComponent {
   });
   protected readonly total = PROJECTS.length;
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('details');
-  protected show(p: Project) {
+  protected showAll(group: HTMLElement): void {
+    this.filter.set('all');
+    group.querySelector<HTMLButtonElement>('[data-filter="all"]')?.focus();
+  }
+
+  protected show(p: Project): void {
     this.selected.set(p);
-    this.dialog().nativeElement.showModal();
-    this.dialog().nativeElement.scrollTop = 0;
+    // Render the accessible dialog title before the browser announces the modal.
+    afterNextRender(() => {
+      const dialog = this.dialog().nativeElement;
+      if (this.selected() === p && !dialog.open) {
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      }
+    }, { injector: this.injector });
   }
 }

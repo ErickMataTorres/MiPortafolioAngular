@@ -72,7 +72,7 @@ export class HeroComponent {
     });
   }
   protected start(e: PointerEvent) {
-    if (!e.isPrimary) return;
+    if (!e.isPrimary || e.button !== 0) return;
     (e.currentTarget as HTMLCanvasElement).setPointerCapture(e.pointerId);
     this.drag = { x: e.clientX, y: e.clientY, id: e.pointerId };
   }
@@ -83,7 +83,8 @@ export class HeroComponent {
     this.drag.x = e.clientX;
     this.drag.y = e.clientY;
   }
-  protected end() {
+  protected end(e: PointerEvent) {
+    if (this.drag?.id !== e.pointerId) return;
     this.drag = undefined;
     this.moving.set(false);
   }

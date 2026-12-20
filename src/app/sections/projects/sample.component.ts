@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
+import { defectRatio, IPD_SAMPLE, summarizeDefects } from './ipd-demo';
 import { Example } from '../../core/models/portfolio.model';
 import { LanguageService } from '../../core/services/language.service';
 
@@ -19,8 +20,11 @@ export class SampleComponent {
     { id: 'B-212', days: 24 },
     { id: 'C-318', days: -11 },
   ];
-  protected readonly defects = signal(6);
-  protected readonly rate = computed(() => (((this.defects() + 2) / 500) * 100).toFixed(1));
+  protected readonly defects = signal<number>(IPD_SAMPLE.a.defects);
+  protected readonly lineA = computed(() => ({ ...IPD_SAMPLE.a, defects: this.defects() }));
+  protected readonly lineB = IPD_SAMPLE.b;
+  protected readonly totals = computed(() => summarizeDefects([this.lineA(), this.lineB]));
+  protected readonly defectRatio = defectRatio;
   protected readonly approved = signal(false);
   protected readonly starred = signal([false, true, false]);
   protected readonly movies = ['Aurora', 'Transit', 'Solaris'];

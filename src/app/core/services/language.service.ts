@@ -33,6 +33,8 @@ export class LanguageService {
         'og:title': this.document.title,
         'og:description': description,
         'og:locale': language === 'es' ? 'es_MX' : 'en_US',
+        'og:locale:alternate': language === 'es' ? 'en_US' : 'es_MX',
+        'og:image:alt': language === 'es' ? 'Retrato de Erick Mata Torres' : 'Portrait of Erick Mata Torres',
       })) {
         this.document
           .querySelector('meta[property="' + property + '"]')

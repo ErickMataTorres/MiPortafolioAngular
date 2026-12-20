@@ -38,20 +38,20 @@
         }
       }
       @case ('index') {
-        <b><i></i>{{ es ? 'Defectos por producción' : 'Defects per unit' }}<small>DEMO</small></b>
-        <div class="metric">
-          <strong>{{ rate() }}%</strong
-          ><span>{{ defects() + 2 }} {{ es ? 'defectos en 500 piezas' : 'defects in 500 units' }}</span>
+        <b><i></i>{{ es ? 'Defectos por producción' : 'Defects per unit' }}<small>{{ es ? 'DEMO FICTICIA' : 'FICTIONAL DEMO' }}</small></b>
+        <div class="metric" [attr.role]="interactive() ? 'status' : null" [attr.aria-atomic]="interactive() ? 'true' : null">
+          <strong>{{ totals().ratio.toFixed(1) }}%</strong
+          ><span>{{ totals().defects }} {{ es ? 'defectos en' : 'defects in' }} {{ totals().inspected }} {{ es ? 'piezas' : 'units' }}</span>
         </div>
         <div class="line">
           <strong>{{ es ? 'Línea' : 'Line' }} A</strong>
-          <div class="bar"><i [style.width.%]="(defects() / 16) * 100"></i></div>
-          <span>{{ defects() }} / 400</span>
+          <div class="bar"><i [style.width.%]="defectRatio(lineA().defects, lineA().inspected)"></i></div>
+          <span>{{ lineA().defects }} / {{ lineA().inspected }}</span>
         </div>
         <div class="line">
           <strong>{{ es ? 'Línea' : 'Line' }} B</strong>
-          <div class="bar"><i style="width: 50%"></i></div>
-          <span>2 / 100</span>
+          <div class="bar"><i [style.width.%]="defectRatio(lineB.defects, lineB.inspected)"></i></div>
+          <span>{{ lineB.defects }} / {{ lineB.inspected }}</span>
         </div>
         @if (interactive()) {
           <label

@@ -79,3 +79,48 @@ test('Only the four résumés are shipped as documents and no release inputs lea
     ['index.html'],
   );
 });
+
+test('IPD fictional sample uses the weighted defect-to-unit ratio', async () => {
+  const { IPD_SAMPLE, defectRatio, summarizeDefects } = await import('../src/app/sections/projects/ipd-demo.ts');
+  const { a, b } = IPD_SAMPLE;
+  assert.deepEqual(a, { defects: 10, inspected: 50 });
+  assert.deepEqual(b, { defects: 2, inspected: 50 });
+  assert.equal(defectRatio(a.defects, a.inspected), 20);
+  assert.equal(defectRatio(b.defects, b.inspected), 4);
+  assert.deepEqual(summarizeDefects([a, b]), { defects: 12, inspected: 100, ratio: 12 });
+  assert.equal(summarizeDefects([{ ...a, defects: 11 }, b]).ratio, 13);
+  assert.equal(summarizeDefects([{ defects: 10, inspected: 50 }, { defects: 2, inspected: 150 }]).ratio, 6);
+});
+
+test('IPD ratio handles zero inspected units safely', async () => {
+  const { defectRatio, summarizeDefects } = await import('../src/app/sections/projects/ipd-demo.ts');
+  assert.equal(defectRatio(0, 0), 0);
+  assert.equal(defectRatio(12, 0), 0);
+  assert.deepEqual(summarizeDefects([]), { defects: 0, inspected: 0, ratio: 0 });
+});
+
+test('Initial social metadata is consistent with the Spanish canonical page', () => {
+  const html = read('index.html');
+  const title = html.match(/<title>([^<]+)<\/title>/)[1];
+  const description = html.match(/<meta name="description" content="([^"]+)"/)[1];
+  assert.ok(html.includes('property="og:title" content="' + title + '"'));
+  assert.ok(html.includes('property="og:description" content="' + description + '"'));
+  assert.ok(html.includes('property="og:locale:alternate" content="en_US"'));
+  assert.ok(html.includes('property="og:image:alt" content="Retrato de Erick Mata Torres"'));
+  assert.ok(html.includes('name="twitter:card" content="summary"'));
+  assert.equal(readFileSync(join(site, 'assets/images/profile.webp')).subarray(8, 12).toString(), 'WEBP');
+});
+
+test('Netlify preserves the build and SPA route and configures security headers', () => {
+  const config = readFileSync('netlify.toml', 'utf8');
+  for (const expected of [
+    'command = "npm run build"',
+    'publish = "dist/MiPortafolioAngular/browser"',
+    'to = "/index.html"',
+    'status = 200',
+    'X-Content-Type-Options = "nosniff"',
+    'X-Frame-Options = "SAMEORIGIN"',
+    'Referrer-Policy = "strict-origin-when-cross-origin"',
+    'Permissions-Policy = "camera=(), microphone=(), geolocation=()"',
+  ]) assert.ok(config.includes(expected), expected);
+});
