@@ -15,6 +15,8 @@ export class LanguageService {
     const url = 'https://aprogramador.netlify.app/en/';
     const description =
       'Full Stack Developer in Los Mochis, Mexico. C#, .NET, Angular and SQL projects for manufacturing, automation and business. Résumés in English and Spanish.';
+    // Keep fragment links on the English page, including in the CLI development server.
+    document.querySelector('base')?.setAttribute('href', '/en/');
     document.documentElement.lang = 'en';
     document.title = 'Erick Mata Torres | Full Stack Developer .NET and Angular';
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);

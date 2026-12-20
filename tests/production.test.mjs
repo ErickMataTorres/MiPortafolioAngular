@@ -139,6 +139,7 @@ for (const [lang, { path, locale, title }] of Object.entries(languages)) {
 
   test(lang + ' HTML has localized metadata and reciprocal language links', () => {
     assert.ok(html.includes('<html lang="' + lang + '"'));
+    assert.ok(html.includes('<base href="/' + path + '">'));
     assert.equal(html.match(/rel="canonical"/g)?.length, 1);
     assert.ok(html.includes('rel="canonical" href="' + domain + path + '"'));
     assert.equal(html.match(/rel="alternate" hreflang=/g)?.length, 3);
