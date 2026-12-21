@@ -1,30 +1,33 @@
-<section id="tecnologias" class="section section--alternate">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-kicker">{{ language.current() === 'es' ? 'Tecnologías' : 'Technology stack' }}</span>
-      <h2>{{ language.current() === 'es' ? 'Herramientas para construir de punta a punta.' : 'Tools for building end to end.' }}</h2>
-      <p>
-        {{
-          language.current() === 'es'
-            ? 'El stack refleja tecnologías utilizadas en proyectos, prototipos, herramientas internas y aprendizaje continuo.'
-            : 'The stack reflects technologies used in projects, prototypes, internal tools, and continuous learning.'
-        }}
-      </p>
+@let es = language.current() === 'es';
+<section id="tecnologias" class="section">
+  <div class="container skills">
+    <div>
+      <div class="kicker">{{ es ? 'Herramientas' : 'Toolkit' }}</div>
+      <h2>{{ es ? 'Tecnologías' : 'Skills' }}</h2>
     </div>
-
-    <div class="skills-grid">
-      @for (group of skillGroups; track language.text(group.title); let index = $index) {
-        <article class="skill-card">
-          <span class="skill-index">{{ (index + 1).toString().padStart(2, '0') }}</span>
+    <div>
+      <div class="skill">
+        <h3>{{ es ? 'Desarrollo asistido por IA' : 'AI-assisted development' }}</h3>
+        <p>
+          {{
+            es
+              ? 'Uso ChatGPT para desglosar requisitos y definir criterios de aceptación. Para implementar cambios por etapas uso Codex o DeepSeek desde OpenCode. Reviso cada cambio en Git y verifico el resultado con pruebas.'
+              : 'I use ChatGPT to break down requirements and define acceptance criteria. I implement changes in stages using Codex or DeepSeek through OpenCode. I review each change in Git and verify the results with tests.'
+          }}
+        </p>
+        <p class="example">
+          {{
+            es
+              ? 'En MovieTracker, por ejemplo, dividí la integración entre la API y la interfaz en etapas. La versión integrada pasó 65 pruebas de backend y 59 de frontend.'
+              : 'For MovieTracker, I split the integration of the API and the interface into stages. The integrated version passed 65 backend and 59 frontend tests.'
+          }}
+        </p>
+      </div>
+      @for (group of skillGroups; track group.title.es) {
+        <div class="skill">
           <h3>{{ language.text(group.title) }}</h3>
-          <p>{{ language.text(group.description) }}</p>
-
-          <div class="tag-list">
-            @for (item of group.items; track item) {
-              <span>{{ item }}</span>
-            }
-          </div>
-        </article>
+          <p>{{ group.items.join(' · ') }}</p>
+        </div>
       }
     </div>
   </div>

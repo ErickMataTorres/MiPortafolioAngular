@@ -1,147 +1,90 @@
-.experience-list {
+.career {
   display: grid;
-  gap: 1rem;
-  margin-top: 2.2rem;
+  grid-template-columns: 1fr 1.85fr;
+  gap: 50px;
 }
-
-.experience-card {
-  display: grid;
-  grid-template-columns: 9rem 1fr;
-  overflow: hidden;
-  border: 1px solid var(--border);
-  border-radius: 1.5rem;
-  background: var(--surface);
+.history {
+  border-left: 1px solid var(--stroke);
 }
-
-.experience-aside {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 1.2rem;
-  padding: 1.5rem 1rem;
-  border-right: 1px solid var(--border);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--accent) 10%, transparent), transparent),
-    var(--surface-soft);
-
-  img {
-    width: 4.4rem;
-    height: 4.4rem;
-    object-fit: cover;
-    border-radius: 1rem;
-  }
+article {
+  position: relative;
+  padding-left: 30px;
 }
-
-.experience-index {
-  color: var(--accent-soft);
-  font-family: var(--font-mono);
-  font-weight: 800;
+article + article {
+  margin-top: 40px;
 }
-
-.experience-content {
-  padding: clamp(1.3rem, 3vw, 2rem);
+article:before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: -5px;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+  background: var(--blue);
+  box-shadow: 0 0 0 5px var(--soft);
 }
-
-.experience-header,
-.role-heading {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-.experience-header h3 {
-  font-size: clamp(1.35rem, 2.3vw, 2rem);
-}
-
-.experience-location,
-.experience-summary {
+.date {
+  font: 13px var(--mono);
   color: var(--muted);
 }
-
-.experience-location {
-  margin-top: 0.25rem;
-  font-size: 0.88rem;
+h3 {
+  margin: 9px 0 4px;
 }
-
-.experience-summary {
-  max-width: 70rem;
-  margin-top: 1rem;
-  line-height: 1.75;
+strong {
+  color: var(--blue);
 }
-
-.period-pill {
-  flex: 0 0 auto;
-  padding: 0.55rem 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  color: var(--text-soft);
-  background: var(--surface-soft);
-  font-size: 0.78rem;
-  font-weight: 750;
+p {
+  margin-top: 10px;
 }
-
-.role-list {
-  display: grid;
-  gap: 0.9rem;
-  margin-top: 1.35rem;
+.note {
+  font-size: 14px;
 }
-
-.role-item {
-  padding: 1.1rem;
-  border: 1px solid var(--border);
-  border-radius: 1rem;
-  background: var(--surface-soft);
-
-  h4 {
-    color: var(--text);
-    font-size: 1rem;
-  }
-
-  .role-heading > span {
-    color: var(--accent-soft);
-    font-size: 0.78rem;
-    font-weight: 700;
-    text-align: right;
-  }
-
-  ul {
-    display: grid;
-    gap: 0.55rem;
-    margin: 0.85rem 0 0;
-    padding-left: 1.15rem;
-    color: var(--muted);
-    line-height: 1.65;
-  }
-
-  li::marker {
-    color: var(--accent);
-  }
-}
-
-@media (max-width: 760px) {
-  .experience-card {
+@media (max-width: 790px) {
+  .career {
     grid-template-columns: 1fr;
+    gap: 30px;
   }
-
-  .experience-aside {
-    align-items: center;
-    flex-direction: row;
-    border-right: 0;
-    border-bottom: 1px solid var(--border);
+  article {
+    padding-left: 22px;
   }
+}
 
-  .experience-aside img {
-    width: 3rem;
-    height: 3rem;
-  }
-
-  .experience-header,
-  .role-heading {
-    flex-direction: column;
-  }
-
-  .role-item .role-heading > span {
-    text-align: left;
+.progression {
+  margin-top: 18px;
+  border: 1px solid var(--stroke);
+  border-radius: 12px;
+  padding: 18px 20px;
+  background: var(--panel);
+}
+.progression h4 {
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+ol {
+  padding: 0;
+  margin: 14px 0 0;
+  list-style: none;
+}
+li {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 15px;
+  padding: 5px 0;
+}
+li span {
+  font: 12px var(--mono);
+  color: var(--muted);
+}
+li:last-child {
+  color: var(--blue);
+  font-weight: 700;
+}
+@media (max-width: 430px) {
+  li {
+    grid-template-columns: 1fr;
+    gap: 3px;
   }
 }

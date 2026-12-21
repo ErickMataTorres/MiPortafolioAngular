@@ -1,88 +1,32 @@
-# MiPortafolioAngular
+# Portafolio de Erick Mata Torres
 
-Portafolio profesional bilingüe de **Erick Mata Torres**, construido con Angular 22, TypeScript y SCSS.
+Sitio personal en Angular 22, TypeScript y SCSS. Incluye temas claro y oscuro, navegación por teclado, cuatro ejemplos interactivos con datos ficticios y descargas del CV visual y ATS en dos idiomas.
 
-## Características
+## Desarrollo
 
-- Angular 22 con componentes standalone.
-- Detección de cambios zoneless.
-- Interfaz en español por defecto y selector para inglés.
-- Tema claro y oscuro con persistencia local.
-- Navegación responsive.
-- Experiencia profesional con promociones internas en Contec.
-- Proyectos filtrables y casos de estudio en modal.
-- Estados transparentes para capturas, certificados y repositorios pendientes.
-- Formulario de contacto mediante `mailto`.
-- SEO básico, Open Graph y datos estructurados.
-- Configuración para Netlify y Vercel.
-- Toda la implementación técnica está nombrada en inglés.
+Probado con Node.js 24.24.0 y npm 11.21.3. Desde la raíz del repositorio ejecuta lo siguiente.
 
-## Requisitos
-
-Angular 22.0.x requiere una de estas versiones de Node.js:
-
-- Node.js `^22.22.3`
-- Node.js `^24.15.0`
-- Node.js `^26.0.0`
-
-También se requiere npm.
-
-## Instalación
-
-```bash
-cd MiPortafolioAngular
-npm install
+```powershell
+npm ci
 npm start
 ```
 
-Abrir:
+Abre [localhost:4200](http://localhost:4200). El selector de idioma actualiza la URL. Usa `?lang=es` o `?lang=en` para compartir un idioma específico. Sin el parámetro se utiliza la última preferencia o español en la primera visita.
 
-```text
-http://localhost:4200
-```
+## Mantenimiento
 
-## Compilación
+- Edita proyectos, experiencia, tecnologías y rutas de los CV en `src/app/data/portfolio.data.ts`. Cada texto admite español e inglés. Los proyectos con `example` se muestran como destacados.
+- Los ejemplos de `src/app/sections/projects/sample.component.*` son simulaciones aisladas sin conexión a sistemas externos. Usa solo datos de demostración.
+- El componente de portada dibuja una figura 3D sobre Canvas. Se puede girar con el puntero, las flechas o el control de giro.
+- Reemplaza los PDF en `public/assets/documents/` conservando sus nombres. Los archivos de Word quedan fuera del sitio público.
+- El formulario crea un borrador local mediante `mailto`. La persona decide si lo envía desde su cliente de correo.
+- Las fuentes DM Sans y DM Mono se sirven desde el sitio. Sus licencias están en `public/assets/fonts/`.
 
-```bash
+## Compilar y validar
+
+```powershell
 npm run build:production
+node --test tests/production.test.mjs
 ```
 
-La salida se genera en:
-
-```text
-dist/MiPortafolioAngular/browser
-```
-
-## Contenido pendiente
-
-El proyecto conserva visibles estas áreas para completarlas progresivamente:
-
-1. Capturas reales de proyectos con datos ficticios o anonimizados.
-2. Enlaces definitivos de cada repositorio.
-3. Certificados, cursos y constancias.
-4. Currículum actualizado en español y, posteriormente, en inglés.
-5. Dominio definitivo en `robots.txt` y `sitemap.xml`.
-
-## Imágenes
-
-- `public/assets/images/profile.webp`: fotografía profesional.
-- `public/assets/images/maxsoft-logo.webp`: logotipo de MaxSoft México.
-- `public/assets/images/projects/`: capturas futuras.
-
-## Supabase
-
-Supabase no es necesario para esta primera versión. Puede incorporarse posteriormente para:
-
-- Guardar mensajes de contacto.
-- Administrar proyectos desde un panel privado.
-- Cargar certificados y capturas.
-- Registrar analíticas personalizadas.
-
-## Seguridad de proyectos públicos
-
-Antes de publicar materiales relacionados con procesos industriales:
-
-- Usar nombres y números de reloj ficticios.
-- Sustituir fotografías reales por imágenes de demostración.
-- No publicar planos, dimensiones, credenciales ni documentos internos.
-- No incluir cadenas de conexión, claves, contraseñas o bases productivas.
+Netlify usa el comando y la carpeta de publicación de `netlify.toml`. La salida web queda en `dist/MiPortafolioAngular/browser`. Verifica ambos temas, los filtros, la apertura y el cierre con Escape de los ejemplos y las cuatro descargas después de desplegar.

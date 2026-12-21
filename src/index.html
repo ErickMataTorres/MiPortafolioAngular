@@ -2,42 +2,47 @@
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <title>Erick Mata Torres | Desarrollador de Software</title>
   <base href="/">
+  <title>Erick Mata Torres | Desarrollador Full Stack .NET y Angular</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Portafolio profesional de Erick Mata Torres, desarrollador de software enfocado en C#, .NET, Angular, SQL Server, Supabase y automatización de procesos.">
-  <meta name="theme-color" content="#08111f">
-  <meta name="color-scheme" content="dark light">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Erick Mata Torres | Desarrollador de Software">
-  <meta property="og:description" content="Aplicaciones web, de escritorio, bases de datos y automatización de procesos reales.">
-  <meta property="og:image" content="assets/images/profile.webp">
-  <meta property="og:locale" content="es_MX">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Erick Mata Torres",
-      "jobTitle": "Desarrollador de Software",
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Guasave",
-        "addressRegion": "Sinaloa",
-        "addressCountry": "MX"
-      },
-      "email": "mailto:AProgramador102@outlook.com",
-      "sameAs": [
-        "https://www.linkedin.com/in/erickmatatorres/",
-        "https://github.com/ErickMataTorres",
-        "https://maxsoftmexico.com"
-      ]
+  <meta name="description" content="Desarrollador Full Stack en Los Mochis, México. Proyectos en C#, .NET, Angular y SQL para calidad, automatización y aplicaciones de negocio. CV en español e inglés.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    // Apply the theme before the static page paints, even on a slow connection.
+    let theme;
+    try { theme = localStorage.getItem('portfolio-theme'); } catch {}
+    if (theme !== 'dark' && theme !== 'light') {
+      theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
+    document.documentElement.dataset.theme = theme;
+  </script>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Erick Mata Torres | Desarrollador Full Stack .NET y Angular">
+  <meta property="og:description" content="Desarrollador Full Stack en Los Mochis, México. Proyectos en C#, .NET, Angular y SQL para calidad, automatización y aplicaciones de negocio. CV en español e inglés.">
+  <meta property="og:image" content="https://aprogramador.netlify.app/assets/images/profile.webp">
+  <meta property="og:url" content="https://aprogramador.netlify.app/">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image:alt" content="Retrato de Erick Mata Torres">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://aprogramador.netlify.app/">
+  <link rel="alternate" hreflang="es" href="https://aprogramador.netlify.app/">
+  <link rel="alternate" hreflang="en" href="https://aprogramador.netlify.app/en/">
+  <link rel="alternate" hreflang="x-default" href="https://aprogramador.netlify.app/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"Erick Mata Torres","url":"https://aprogramador.netlify.app/","jobTitle":"Desarrollador Full Stack","address":{"@type":"PostalAddress","addressLocality":"Los Mochis","addressRegion":"Sinaloa","addressCountry":"MX"},"sameAs":["https://www.linkedin.com/in/erickmatatorres/","https://github.com/ErickMataTorres"],"knowsAbout":["C#",".NET","Angular","SQL Server","PostgreSQL"]}
   </script>
 </head>
 <body>
   <app-root></app-root>
-  <noscript>Este portafolio necesita JavaScript para funcionar correctamente.</noscript>
+  <noscript>
+    <style>
+      app-hero .visual, app-header button, app-contact form,
+      app-projects .filters, app-projects .all, app-projects h3 span { display: none !important; }
+      app-projects h3 button { pointer-events: none; }
+      app-hero .hero, app-contact .contact { grid-template-columns: 1fr; }
+    </style>
+  </noscript>
 </body>
 </html>

@@ -1,45 +1,39 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, effect, inject, signal } from '@angular/core';
+import { DOCUMENT, PlatformLocation } from '@angular/common';
+import { Injectable, inject, signal } from '@angular/core';
 import { LanguageCode, LocalizedText } from '../models/localized-text.model';
-
-const LANGUAGE_STORAGE_KEY = 'portfolio-language';
 
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
-  private readonly document = inject(DOCUMENT);
-  private readonly languageSignal = signal<LanguageCode>(this.resolveInitialLanguage());
-
-  readonly current = this.languageSignal.asReadonly();
+  private readonly english = /^\/en(?:\/index\.html|\/)?$/.test(inject(PlatformLocation).pathname);
+  readonly current = signal<LanguageCode>(this.english ? 'en' : 'es').asReadonly();
 
   constructor() {
-    effect(() => {
-      const language = this.languageSignal();
-      this.document.documentElement.lang = language;
+    if (!this.english) return;
 
-      if (typeof localStorage !== 'undefined') {
-        localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
-      }
-    });
-  }
-
-  setLanguage(language: LanguageCode): void {
-    this.languageSignal.set(language);
-  }
-
-  toggle(): void {
-    this.setLanguage(this.current() === 'es' ? 'en' : 'es');
+    const document = inject(DOCUMENT);
+    if (document.documentElement.lang === 'en') return;
+    const url = 'https://aprogramador.netlify.app/en/';
+    const description =
+      'Full Stack Developer in Los Mochis, Mexico. C#, .NET, Angular and SQL projects for manufacturing, automation and business. Résumés in English and Spanish.';
+    // Keep fragment links on the English page, including in the CLI development server.
+    document.querySelector('base')?.setAttribute('href', '/en/');
+    document.documentElement.lang = 'en';
+    document.title = 'Erick Mata Torres | Full Stack Developer .NET and Angular';
+    document.querySelector('link[rel="canonical"]')?.setAttribute('href', url);
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    for (const [property, content] of Object.entries({
+      'og:title': document.title,
+      'og:description': description,
+      'og:url': url,
+      'og:locale': 'en_US',
+      'og:locale:alternate': 'es_MX',
+      'og:image:alt': 'Portrait of Erick Mata Torres',
+    })) {
+      document.querySelector('meta[property="' + property + '"]')?.setAttribute('content', content);
+    }
   }
 
   text(value: LocalizedText): string {
     return value[this.current()];
-  }
-
-  private resolveInitialLanguage(): LanguageCode {
-    if (typeof localStorage === 'undefined') {
-      return 'es';
-    }
-
-    const storedLanguage = localStorage.getItem(LANGUAGE_STORAGE_KEY);
-    return storedLanguage === 'en' ? 'en' : 'es';
   }
 }
