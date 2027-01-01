@@ -108,7 +108,7 @@ test('Initial social metadata is consistent with the Spanish canonical page', ()
   assert.ok(html.includes('property="og:title" content="' + title + '"'));
   assert.ok(html.includes('property="og:description" content="' + description + '"'));
   assert.ok(html.includes('property="og:locale:alternate" content="en_US"'));
-  assert.ok(html.includes('property="og:image:alt" content="Retrato de Erick Mata Torres"'));
+  assert.ok(html.includes('property="og:image:alt" content="Erick Mata Torres junto al agua de noche"'));
   assert.ok(html.includes('name="twitter:card" content="summary"'));
   assert.equal(readFileSync(join(site, 'assets/images/profile.webp')).subarray(8, 12).toString(), 'WEBP');
 });
@@ -156,7 +156,7 @@ for (const [lang, { path, locale, title }] of Object.entries(languages)) {
       url: domain + path,
       locale,
       'locale:alternate': languages[other].locale,
-      'image:alt': (lang === 'es' ? 'Retrato de ' : 'Portrait of ') + 'Erick Mata Torres',
+      'image:alt': lang === 'es' ? 'Erick Mata Torres junto al agua de noche' : 'Erick Mata Torres by the water at night',
     })) {
       assert.ok(html.includes('property="og:' + key + '" content="' + value + '"'), key);
     }
@@ -208,4 +208,114 @@ test('Sitemap and robots expose both canonical pages', () => {
   assert.deepEqual(urls, [domain, domain + 'en/']);
   assert.ok(read('robots.txt').includes('Sitemap: ' + domain + 'sitemap.xml'));
   assert.match(read('robots.txt'), /^Allow: \/$/m);
+});
+
+test('The approved portrait is served byte-for-byte', async () => {
+  const { createHash } = await import('node:crypto');
+  const bytes = readFileSync(join(site, 'assets/images/profile.webp'));
+  assert.equal(bytes.length, 80380);
+  assert.equal(createHash('sha256').update(bytes).digest('hex'),
+    'f3c9e68552f9119544867518e76e5787c984c94e513ef28235f2ab2ffebc7818');
+});
+
+test('All fourteen covers are distinct, self-contained 16:9 vector illustrations', () => {
+  const images = PROJECTS.map(({ slug }) => read('assets/projects/' + slug + '.svg'));
+  assert.equal(new Set(images).size, 14);
+  for (const image of images) {
+    assert.match(image, /viewBox="0 0 640 360"/);
+    assert.doesNotMatch(image, /<script|<image|href=|<foreignObject|<text\b|url\(https?:/i);
+  }
+});
+
+for (const [lang, { path }] of Object.entries(languages)) {
+  const page = read(path + 'index.html');
+  test(lang + ' preserves the four dated positions and distinguishes the two supervisors', () => {
+    const roles = lang === 'es'
+      ? ['Inspector de Calidad', 'Técnico de Aseguranza', 'Supervisor Junior de Aseguranza', 'Supervisor Administrativo de Aseguranza']
+      : ['Quality Inspector', 'Quality Assurance Technician', 'Junior Quality Assurance Supervisor', 'Administrative Supervisor, Quality Assurance'];
+    const timeline = page.match(/<ol[^>]*>([\s\S]*?)<\/ol>/)[1];
+    const entries = [...timeline.matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/g)].map(m => m[1].replace(/<[^>]*>/g, ' '));
+    assert.equal(entries.length, 4);
+    for (const [index, month] of [lang === 'es' ? 'Ago 2025' : 'Aug 2025', 'Oct 2025', 'May 2026', 'Oct 2026'].entries()) {
+      assert.ok(entries[index].includes(month) && entries[index].includes(roles[index]), entries[index]);
+    }
+    assert.doesNotMatch(entries[3], /Junior/);
+  });
+
+  test(lang + ' renders four navigation links in the same order as the sections', () => {
+    const ids = ['perfil', 'experiencia', 'proyectos', 'contacto'];
+    const nav = page.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)[1];
+    assert.deepEqual([...nav.matchAll(/href="#([^"]+)"/g)].map(match => match[1]), ids);
+    let last = page.indexOf('id="inicio"');
+    assert.ok(last >= 0);
+    for (const id of ids) {
+      const position = page.indexOf('id="' + id + '"');
+      assert.ok(position > last, id);
+      last = position;
+    }
+    assert.ok(page.includes('id="formacion"'));
+    const about = page.slice(page.indexOf('id="perfil"'), page.indexOf('</app-about>'));
+    assert.equal(page.split('id="tecnologias"').length, 2);
+    assert.ok(about.indexOf('id="tecnologias"') > about.indexOf('id="formacion"'));
+    assert.match(about, /<h3[^>]*>(Tecnologías|Technologies)<\/h3>/);
+    assert.equal((about.match(/<h4\b/g) ?? []).length, 6);
+    assert.ok(page.includes('width="1241" height="920"'));
+    assert.equal((page.match(/\/assets\/projects\/[^"]+\.svg/g) ?? []).length, 4);
+  });
+}
+
+test('The sculpture is made of ten regular decagons with separate faces', async () => {
+  const { geometry } = await import('../src/app/sections/hero/decagon.ts');
+  for (const spacing of [0, 0.5, 1]) {
+    const plates = geometry(spacing);
+    assert.equal(plates.length, 10);
+    for (const [index, plate] of plates.entries()) {
+      assert.equal(plate.vertices.length, 10);
+      assert.ok(plate.thickness > 0);
+      if (index) assert.ok(plate.center - plates[index - 1].center > plate.thickness);
+      for (const [i, vertex] of plate.vertices.entries()) {
+        const next = plate.vertices[(i + 1) % 10];
+        assert.ok(Math.abs(Math.hypot(vertex.x, vertex.z) - 1) < 1e-12);
+        assert.ok(Math.abs(Math.hypot(vertex.x - next.x, vertex.z - next.z) - 2 * Math.sin(Math.PI / 10)) < 1e-12);
+      }
+    }
+  }
+  assert.ok(geometry(1)[9].center > geometry(0)[9].center);
+});
+
+test('Rotation is reversible and spacing stops in both directions with reduced motion support', async () => {
+  const { INITIAL_VIEW, turn, advance } = await import('../src/app/sections/hero/decagon.ts');
+  const rotated = turn(INITIAL_VIEW, 0.4, -0.12);
+  assert.notEqual(rotated.yaw, INITIAL_VIEW.yaw);
+  assert.notEqual(rotated.pitch, INITIAL_VIEW.pitch);
+  assert.ok(Math.abs(turn(rotated, -0.4, 0.12).yaw - INITIAL_VIEW.yaw) < 1e-12);
+  let position = INITIAL_VIEW.spacing;
+  for (const target of [1, 0]) {
+    assert.equal(advance(position, target, true, 16), target);
+    for (let frame = 0; frame < 60; frame++) position = advance(position, target, false, 16);
+    assert.equal(position, target);
+  }
+  assert.equal(position, INITIAL_VIEW.spacing);
+});
+
+test('The renderer tolerates an unavailable 2D context without browser globals', async () => {
+  const { draw, INITIAL_VIEW } = await import('../src/app/sections/hero/decagon.ts');
+  const canvas = {
+    getContext(type) {
+      assert.equal(type, '2d');
+      return null;
+    },
+  };
+  assert.doesNotThrow(() => draw(canvas, INITIAL_VIEW, false));
+});
+
+test('Both static routes expose the sculpture description and a local fallback without JavaScript', () => {
+  for (const file of ['index.html', 'en/index.html']) {
+    const page = read(file);
+    assert.match(page, /<canvas\b[^>]*aria-label="[^"]+"[^>]*>[^<]+<\/canvas>/);
+    const fallback = page.match(/<noscript>[\s\S]*?<\/noscript>/g).join('');
+    assert.ok(fallback.includes('/assets/images/decagon.svg'));
+    assert.match(fallback, /background:\s*url\([^)]+\)\s+center\s*\/\s*contain\s+no-repeat\s*!important/);
+    assert.match(read('assets/images/decagon.svg'), /<svg\b/);
+  }
 });
