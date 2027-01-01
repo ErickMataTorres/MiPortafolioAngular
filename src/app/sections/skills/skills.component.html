@@ -1,31 +1,24 @@
-<section id="tecnologias" class="section section--alternate">
-  <div class="container">
-    <div class="section-heading">
-      <span class="section-kicker">{{ language.current() === 'es' ? 'Tecnologías' : 'Technology stack' }}</span>
-      <h2>{{ language.current() === 'es' ? 'Herramientas para construir de punta a punta.' : 'Tools for building end to end.' }}</h2>
-      <p>
-        {{
-          language.current() === 'es'
-            ? 'El stack refleja tecnologías utilizadas en proyectos, prototipos, herramientas internas y aprendizaje continuo.'
-            : 'The stack reflects technologies used in projects, prototypes, internal tools, and continuous learning.'
-        }}
-      </p>
+@let es = language.current() === 'es';
+<section id="tecnologias" tabindex="-1">
+  <div class="container skills">
+    <div>
+      <div class="kicker">{{ es ? 'Herramientas' : 'Toolkit' }}</div>
+      <h3>{{ es ? 'Tecnologías' : 'Technologies' }}</h3>
     </div>
-
-    <div class="skills-grid">
-      @for (group of skillGroups; track language.text(group.title); let index = $index) {
-        <article class="skill-card">
-          <span class="skill-index">{{ (index + 1).toString().padStart(2, '0') }}</span>
-          <h3>{{ language.text(group.title) }}</h3>
-          <p>{{ language.text(group.description) }}</p>
-
-          <div class="tag-list">
-            @for (item of group.items; track item) {
-              <span>{{ item }}</span>
-            }
-          </div>
-        </article>
+    <div>
+      @for (group of skillGroups; track group.title.es) {
+        <div class="skill">
+          <h4>{{ language.text(group.title) }}</h4>
+          <p>{{ group.items.join(' · ') }}</p>
+        </div>
       }
+      <div class="skill">
+        <h4>{{ es ? 'Desarrollo asistido por IA' : 'AI-assisted development' }}</h4>
+        <p>{{ es
+          ? 'Combino mis conocimientos de desarrollo de software con herramientas de IA para analizar problemas, diseñar soluciones y agilizar el desarrollo. Valido las decisiones técnicas mediante revisión de código y pruebas.'
+          : 'I use AI tools alongside my software engineering skills to analyze problems, design solutions and streamline development. I validate technical decisions through code review and testing.' }}</p>
+        <p class="tools">ChatGPT · Codex · OpenCode · DeepSeek</p>
+      </div>
     </div>
   </div>
 </section>
