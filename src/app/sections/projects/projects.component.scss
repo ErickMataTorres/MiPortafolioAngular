@@ -13,6 +13,8 @@
   margin-bottom: 35px;
 }
 .filters button {
+  // Switch foreground and background together to keep the selected state legible.
+  transition: transform 0.2s;
   font-size: 14px;
   color: var(--muted);
   padding: 9px 13px;
@@ -44,6 +46,12 @@ article {
   min-width: 0;
   display: flex;
   flex-direction: column;
+}
+article img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-bottom: 1px solid var(--stroke);
 }
 article:hover,
 article:focus-within {
@@ -172,4 +180,25 @@ dialog::backdrop {
   .sheet h2 {
     font-size: 26px;
   }
+}
+
+.status:has(.demo) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+.demo {
+  color: var(--muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.demo::before {
+  content: '';
+  border: 5px solid transparent;
+  border-left: 7px solid var(--blue);
+  border-right: 0;
 }

@@ -1,5 +1,5 @@
 @let es = language.current() === 'es';
-<section class="section" id="contacto">
+<section tabindex="-1" class="section" id="contacto">
   <div class="container contact">
     <div>
       <div class="kicker">{{ es ? 'Contacto' : 'Contact' }}</div>
@@ -7,10 +7,11 @@
       <p>
         {{
           es
-            ? 'Busco oportunidades remotas de desarrollo Full Stack, backend con .NET y frontend con Angular. Trabajo desde Los Mochis, Sinaloa, México.'
-            : 'I’m looking for remote roles in full stack development, .NET backend or Angular frontend. I’m based in Los Mochis, Sinaloa, Mexico.'
+            ? 'Trabajo desde Los Mochis, Sinaloa, México. Busco oportunidades como desarrollador Full Stack, backend con .NET o frontend con Angular.'
+            : 'I’m based in Los Mochis, Sinaloa, Mexico. I’m looking for full stack, .NET backend or Angular frontend roles.'
         }}
       </p>
+      <p class="relocation">{{ es ? 'Disponibilidad para reubicación' : 'Open to relocation' }}</p>
       <a class="email" href="mailto:AProgramador102@outlook.com">AProgramador102&#64;outlook.com ↗</a>
       <div class="row">
         <a href="tel:+526871264044">+52 687 126 4044</a>
@@ -22,13 +23,13 @@
         >
       </div>
     </div>
-    <form #contactForm="ngForm" (ngSubmit)="sendMessage(contactForm)" novalidate>
+    <form #contactForm (submit)="$event.preventDefault(); sendMessage(contactForm)"
+      (input)="submitted() && validate(contactForm)" novalidate>
       <label
         >{{ es ? 'Nombre' : 'Name'
         }}<input
           type="text"
           name="name"
-          [(ngModel)]="model.name"
           required
           minlength="2"
           maxlength="100"
@@ -36,20 +37,19 @@
       /></label>
       <label
         >{{ es ? 'Correo' : 'Email'
-        }}<input type="email" name="email" [(ngModel)]="model.email" required email autocomplete="email"
+        }}<input type="email" name="email" required autocomplete="email"
       /></label>
       <label
         >{{ es ? 'Mensaje' : 'Message'
         }}<textarea
           name="message"
           rows="3"
-          [(ngModel)]="model.message"
           required
           minlength="10"
           maxlength="900"
         ></textarea>
       </label>
-      @if (contactForm.submitted && contactForm.invalid) {
+      @if (submitted() && invalid()) {
         <p role="alert">
           {{
             es

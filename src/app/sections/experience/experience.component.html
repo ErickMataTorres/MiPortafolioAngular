@@ -1,5 +1,5 @@
 @let es = language.current() === 'es';
-<section id="experiencia" class="section">
+<section tabindex="-1" id="experiencia" class="section">
   <div class="container career">
     <div>
       <div class="kicker">{{ es ? 'Trayectoria' : 'Career' }}</div>
@@ -14,7 +14,7 @@
           <p>{{ language.text(job.summary) }}</p>
           @if (job.progression) {
             <div class="progression">
-              <h4>{{ es ? 'Tres ascensos en Contec' : 'Three promotions at Contec' }}</h4>
+              <h4>{{ es ? 'Trayectoria en Contec' : 'Career at Contec' }}</h4>
               <ol>
                 @for (step of job.progression; track step.date.es) {
                   <li>

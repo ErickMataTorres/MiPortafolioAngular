@@ -1,14 +1,14 @@
 import type { Experience, NavigationItem, Project } from '../core/models/portfolio.model';
 
 const t = (es: string, en = es) => ({ es, en });
-const active = t('Funcional', 'Working application');
+const active = t('Funcional', 'Functional');
 const developing = t('En desarrollo', 'In development');
 const prototype = t('Prototipo', 'Prototype');
 
 export const NAVIGATION_ITEMS: readonly NavigationItem[] = [
-  { id: 'proyectos', label: t('Proyectos', 'Projects') },
+  { id: 'perfil', label: t('Sobre mí', 'About me') },
   { id: 'experiencia', label: t('Experiencia', 'Experience') },
-  { id: 'tecnologias', label: t('Tecnologías', 'Skills') },
+  { id: 'proyectos', label: t('Proyectos', 'Projects') },
   { id: 'contacto', label: t('Contacto', 'Contact') },
 ];
 
@@ -312,13 +312,13 @@ export const EXPERIENCES: readonly Experience[] = [
     period: t('Oct 2026 – actualidad', 'Oct 2026 – present'),
     title: t('Supervisor Administrativo de Aseguranza', 'Administrative Supervisor, Quality Assurance'),
     summary: t(
-      'Desde mi ascenso en octubre, desarrollo software interno a partir de las necesidades de los equipos de planta. Busco reducir el tiempo de captura, el trabajo manual y los costos de operación. Por ejemplo, creé una herramienta en Excel VBA que ubica medidas fuera de tolerancia por estación. Ahora desarrollo su versión web sin conexión.',
-      'Since my October promotion, I have been responsible for building internal software for plant teams. My goal is to reduce data entry time, manual work and operating costs. For example, I built an Excel VBA tool to flag out-of-tolerance measurements by workstation. I am now developing an offline web version.',
+      'Desarrollo software interno para atender las necesidades de los equipos de planta, automatizar procesos y facilitar la gestión de información. Mi trabajo se centra en reducir las tareas manuales, optimizar los recursos y mejorar la productividad.',
+      'I build internal software for plant teams to automate routine tasks and make information easier to manage. I focus on reducing manual work, using resources efficiently and improving productivity.',
     ),
     progression: [
       { date: t('Ago 2025', 'Aug 2025'), role: t('Inspector de Calidad', 'Quality Inspector') },
       { date: t('Oct 2025'), role: t('Técnico de Aseguranza', 'Quality Assurance Technician') },
-      { date: t('May 2026'), role: t('Supervisor de Aseguranza', 'Quality Assurance Supervisor') },
+      { date: t('May 2026'), role: t('Supervisor Junior de Aseguranza', 'Junior Quality Assurance Supervisor') },
       {
         date: t('Oct 2026'),
         role: t(

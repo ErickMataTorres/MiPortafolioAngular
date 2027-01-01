@@ -1,7 +1,12 @@
+#tecnologias {
+  margin-top: clamp(36px, 4vw, 56px);
+}
 .skills {
   display: grid;
   grid-template-columns: 1fr 1.85fr;
   gap: 50px;
+  border-top: 1px solid var(--stroke);
+  padding-top: clamp(30px, 3vw, 44px);
 }
 .skill + .skill {
   border-top: 1px solid var(--stroke);
@@ -9,6 +14,9 @@
   padding-top: 19px;
 }
 h3 {
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+h4 {
   font-size: 20px;
   margin-bottom: 7px;
   letter-spacing: -0.025em;
@@ -19,9 +27,8 @@ h3 {
     gap: 30px;
   }
 }
-.example {
-  margin-top: 12px;
-  padding-left: 15px;
-  border-left: 2px solid var(--blue);
-  font-size: 15px;
+.tools {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 14px;
 }

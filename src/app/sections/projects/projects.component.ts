@@ -9,12 +9,11 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { Project, ProjectCategory } from '../../core/models/portfolio.model';
-import { LanguageService } from '../../core/services/language.service';
+import { Project } from '../../core/models/portfolio.model';
+import { CatalogFilter, LanguageService } from '../../core/services/language.service';
 import { GITHUB, PROJECTS } from '../../data/portfolio.data';
+import { IPD_SAMPLE, summarizeDefects } from './ipd-demo';
 import { SampleComponent } from './sample.component';
-
-type Filter = 'featured' | 'all' | ProjectCategory;
 
 @Component({
   selector: 'app-projects',
@@ -36,7 +35,7 @@ export class ProjectsComponent {
     { id: 'automation', es: 'Automatización', en: 'Automation' },
     { id: 'mobile', es: 'Móvil', en: 'Mobile' },
   ] as const;
-  protected readonly filter = signal<Filter>('featured');
+  protected readonly filter = this.language.category;
   protected readonly selected = signal<Project | null>(null);
   protected readonly visible = computed(() => {
     const f = this.filter();
@@ -45,10 +44,29 @@ export class ProjectsComponent {
     );
   });
   protected readonly total = PROJECTS.length;
+  protected readonly sampleRate = summarizeDefects([IPD_SAMPLE.a, IPD_SAMPLE.b]).ratio.toFixed(1);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('details');
-  protected showAll(group: HTMLElement): void {
-    this.filter.set('all');
-    group.querySelector<HTMLButtonElement>('[data-filter="all"]')?.focus();
+
+  protected choose(category: CatalogFilter): void {
+    this.filter.set(category);
+    this.language.saveEntry();
+  }
+
+  protected showAll(): void {
+    this.choose('all');
+    afterNextRender(() => {
+      const cards = document.querySelectorAll<HTMLButtonElement>('#proyectos article h3 button');
+      cards[PROJECTS.filter(p => p.example).length]?.focus({ preventScroll: true });
+    }, { injector: this.injector });
+  }
+
+  protected showLess(button: HTMLButtonElement): void {
+    const top = button.getBoundingClientRect().top;
+    this.choose('featured');
+    afterNextRender(() => {
+      window.scrollBy({ top: button.getBoundingClientRect().top - top, behavior: 'instant' });
+      button.focus({ preventScroll: true });
+    }, { injector: this.injector });
   }
 
   protected show(p: Project): void {

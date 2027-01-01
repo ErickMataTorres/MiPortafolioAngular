@@ -1,34 +1,24 @@
 @let es = language.current() === 'es';
-<section id="tecnologias" class="section">
+<section id="tecnologias" tabindex="-1">
   <div class="container skills">
     <div>
       <div class="kicker">{{ es ? 'Herramientas' : 'Toolkit' }}</div>
-      <h2>{{ es ? 'Tecnologías' : 'Skills' }}</h2>
+      <h3>{{ es ? 'Tecnologías' : 'Technologies' }}</h3>
     </div>
     <div>
-      <div class="skill">
-        <h3>{{ es ? 'Desarrollo asistido por IA' : 'AI-assisted development' }}</h3>
-        <p>
-          {{
-            es
-              ? 'Uso ChatGPT para desglosar requisitos y definir criterios de aceptación. Para implementar cambios por etapas uso Codex o DeepSeek desde OpenCode. Reviso cada cambio en Git y verifico el resultado con pruebas.'
-              : 'I use ChatGPT to break down requirements and define acceptance criteria. I implement changes in stages using Codex or DeepSeek through OpenCode. I review each change in Git and verify the results with tests.'
-          }}
-        </p>
-        <p class="example">
-          {{
-            es
-              ? 'En MovieTracker, por ejemplo, dividí la integración entre la API y la interfaz en etapas. La versión integrada pasó 65 pruebas de backend y 59 de frontend.'
-              : 'For MovieTracker, I split the integration of the API and the interface into stages. The integrated version passed 65 backend and 59 frontend tests.'
-          }}
-        </p>
-      </div>
       @for (group of skillGroups; track group.title.es) {
         <div class="skill">
-          <h3>{{ language.text(group.title) }}</h3>
+          <h4>{{ language.text(group.title) }}</h4>
           <p>{{ group.items.join(' · ') }}</p>
         </div>
       }
+      <div class="skill">
+        <h4>{{ es ? 'Desarrollo asistido por IA' : 'AI-assisted development' }}</h4>
+        <p>{{ es
+          ? 'Combino mis conocimientos de desarrollo de software con herramientas de IA para analizar problemas, diseñar soluciones y agilizar el desarrollo. Valido las decisiones técnicas mediante revisión de código y pruebas.'
+          : 'I use AI tools alongside my software engineering skills to analyze problems, design solutions and streamline development. I validate technical decisions through code review and testing.' }}</p>
+        <p class="tools">ChatGPT · Codex · OpenCode · DeepSeek</p>
+      </div>
     </div>
   </div>
 </section>

@@ -1,14 +1,14 @@
 @let es = language.current() === 'es';
-<section class="section" id="proyectos">
+<section tabindex="-1" class="section" id="proyectos">
   <div class="container">
     <div class="intro">
       <div>
         <div class="kicker">{{ es ? 'Portafolio' : 'Portfolio' }}</div>
         <h2>{{ es ? 'Proyectos' : 'Projects' }}</h2>
       </div>
-      <div #filterGroup class="filters" role="group" [attr.aria-label]="es ? 'Filtrar proyectos' : 'Filter projects'">
+      <div class="filters" role="group" [attr.aria-label]="es ? 'Filtrar proyectos' : 'Filter projects'">
         @for (f of filters; track f.id) {
-          <button [attr.data-filter]="f.id" [attr.aria-pressed]="filter() === f.id" (click)="filter.set(f.id)">
+          <button [attr.data-filter]="f.id" [attr.aria-pressed]="filter() === f.id" (click)="choose(f.id)">
             {{ f[language.current()] }}{{ f.id === 'all' ? ' (' + total + ')' : '' }}
           </button>
         }
@@ -16,12 +16,21 @@
     </div>
     <div class="grid" aria-live="polite">
       @for (item of visible(); track item.slug) {
-        <article [class.compact]="!item.example">
-          @if (item.example) {
-            <app-sample aria-hidden="true" [kind]="item.example" />
-          }
+        <article [id]="item.slug">
+          <img [src]="'/assets/projects/' + item.slug + '.svg'" width="640" height="360"
+            loading="lazy" decoding="async"
+            [alt]="(es ? 'Ilustración de ' : 'Illustration for ') + language.text(item.title)" />
           <div class="content">
-            <div class="status">{{ language.text(item.status) }}</div>
+            <div class="status">{{ language.text(item.status) }}
+              @if (item.example) {
+                <span class="demo">
+                  {{ es ? 'Demo interactiva' : 'Interactive demo' }}
+                  @if (item.example === 'index') {
+                    · {{ sampleRate }}% {{ es ? 'ficticio' : 'sample' }}
+                  }
+                </span>
+              }
+            </div>
             <h3>
               <button (click)="show(item)">
                 {{ language.text(item.title) }} <span aria-hidden="true">↗</span>
@@ -37,9 +46,14 @@
         </article>
       }
     </div>
-    @if (filter() === 'featured') {
-      <button class="btn all" (click)="showAll(filterGroup)">
-        {{ es ? 'Ver los ' + total + ' proyectos' : 'View all ' + total + ' projects' }} <span>↓</span>
+    @if (filter() === 'featured' || filter() === 'all') {
+      @let expanded = filter() === 'all';
+      <button #toggle class="btn all" [attr.aria-expanded]="expanded"
+        (click)="expanded ? showLess(toggle) : showAll()">
+        {{ expanded
+          ? (es ? 'Ver menos' : 'View less')
+          : (es ? 'Ver los ' + total + ' proyectos' : 'View all ' + total + ' projects') }}
+        <span aria-hidden="true">{{ expanded ? '↑' : '↓' }}</span>
       </button>
     }
   </div>
@@ -71,9 +85,9 @@
         }
       </div>
       @if (item.example) {
-        <h3>{{ es ? 'Prueba la lógica' : 'Try the logic' }}</h3>
+        <h3>{{ es ? 'Demostración interactiva' : 'Interactive demo' }}</h3>
         <p class="notice">
-          {{ es ? 'Ejemplo interactivo con datos ficticios.' : 'Interactive example with fictional data.' }}
+          {{ es ? 'Usa los controles con datos ficticios.' : 'Try the controls with fictional data.' }}
         </p>
         <app-sample [kind]="item.example" [interactive]="true" />
       }

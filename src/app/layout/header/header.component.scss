@@ -51,6 +51,7 @@ nav a {
   color: var(--muted);
   font-weight: 700;
 }
+nav a[aria-current],
 nav a:hover {
   color: var(--blue);
 }
@@ -77,7 +78,7 @@ button:hover {
 .menu {
   display: none;
 }
-@media (max-width: 900px) {
+@media (max-width: 990px) {
   .bar {
     height: 65px;
   }

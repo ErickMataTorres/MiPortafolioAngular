@@ -1,23 +1,17 @@
 @let es = language.current() === 'es';
-<section id="perfil" class="section">
+<section tabindex="-1" id="perfil" class="section">
   <div class="container bio">
-    <img
-      src="/assets/images/profile.webp"
-      loading="lazy"
-      width="115"
-      height="115"
-      alt="Erick Mata Torres"
-    />
+    <img src="/assets/images/profile.webp" loading="lazy" width="1241" height="920"
+      [alt]="es ? 'Erick Mata Torres junto al agua, con la ciudad de noche al fondo' : 'Erick Mata Torres by the water with the city skyline at night'" />
     <div>
       <div class="kicker">{{ es ? 'Sobre mí' : 'About me' }}</div>
-      <h2>{{ es ? 'De la inspección al código' : 'From inspection to code' }}</h2>
-      <p>
-        {{
-          es
-            ? 'En la planta aprendí que una medición aislada dice poco. Para tomar una decisión necesito saber dónde se hizo, qué tolerancia aplicaba y quién revisó la corrección. Esas preguntas guían cómo diseño mis bases de datos y mis interfaces.'
-            : 'On the factory floor, I learned that a measurement alone tells me very little. To act on it, I need to know where it was taken, which tolerance applied and who verified the correction. Those questions guide how I design databases and interfaces.'
-        }}
-      </p>
+      <h2>{{ es ? 'Perfil profesional' : 'Professional profile' }}</h2>
+      <p>{{ es
+        ? 'Soy licenciado en Sistemas Computacionales, con experiencia en desarrollo de software y procesos industriales. Actualmente desarrollo aplicaciones para automatizar procesos, gestionar información y mejorar la productividad.'
+        : 'I have a degree in Computer Systems and experience in software development and industrial operations. I build applications that automate workflows, organize information and help teams work more efficiently.' }}</p>
+      <p>{{ es ? 'Me interesa crear aplicaciones funcionales, eficientes y fáciles de mantener.' : 'I aim to build practical, efficient applications that are easy to maintain.' }}</p>
     </div>
   </div>
+  <app-education />
+  <app-skills />
 </section>

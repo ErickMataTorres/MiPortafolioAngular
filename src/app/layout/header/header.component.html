@@ -14,12 +14,14 @@
       [attr.aria-label]="es ? 'Navegación' : 'Navigation'"
     >
       @for (item of navigationItems; track item.id) {
-        <a #navLink [href]="'#' + item.id" (click)="closeMenu()">{{ language.text(item.label) }}</a>
+        <a #navLink [attr.aria-current]="activeSection() === item.id ? 'location' : null"
+          [href]="'#' + item.id" (click)="closeMenu()">{{ language.text(item.label) }}</a>
       }
     </nav>
     <div class="actions">
       <a
         class="lang"
+        (click)="language.switchLanguage($event)"
         [href]="es ? '/en/' : '/'"
         [attr.hreflang]="es ? 'en' : 'es'"
         [attr.aria-label]="es ? 'EN · Cambiar a inglés' : 'ES · Switch to Spanish'"

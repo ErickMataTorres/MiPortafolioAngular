@@ -1,6 +1,7 @@
 import { isPlatformBrowser } from '@angular/common';
 import {
   PLATFORM_ID,
+  DestroyRef,
   ChangeDetectionStrategy,
   Component,
   ElementRef,
@@ -12,7 +13,7 @@ import {
 import { LanguageService } from '../../core/services/language.service';
 import { ThemeService } from '../../core/services/theme.service';
 import { GITHUB, LINKEDIN, RESUMES } from '../../data/portfolio.data';
-import { draw } from './knot';
+import { INITIAL_VIEW, advance, draw, turn } from './decagon';
 
 @Component({
   selector: 'app-hero',
@@ -28,8 +29,8 @@ export class HeroComponent {
   protected readonly files = RESUMES;
   private readonly theme = inject(ThemeService);
   private readonly canvas = viewChild<ElementRef<HTMLCanvasElement>>('sculpture');
-  private readonly orientation = signal({ yaw: -1.18, pitch: 0.3 });
-  private readonly moving = signal(false);
+  private readonly orientation = signal(INITIAL_VIEW);
+  protected readonly expanded = signal(false);
   private drag?: { x: number; y: number; id: number };
 
   constructor() {
@@ -39,9 +40,7 @@ export class HeroComponent {
     effect((onCleanup) => {
       const el = this.canvas()?.nativeElement;
       if (!el) return;
-      const observer = new IntersectionObserver(([entry]) => inView.set(entry.isIntersecting), {
-        rootMargin: '80px',
-      });
+      const observer = new IntersectionObserver(([entry]) => inView.set(entry.isIntersecting));
       const size = new ResizeObserver(([entry]) =>
         resolution.set(
           Math.min(
@@ -57,23 +56,34 @@ export class HeroComponent {
         size.disconnect();
       });
     });
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const reduced = signal(motion.matches);
+    const updateMotion = () => reduced.set(motion.matches);
+    motion.addEventListener('change', updateMotion);
+    inject(DestroyRef).onDestroy(() => motion.removeEventListener('change', updateMotion));
+
+    let spacing = 0;
     effect((onCleanup) => {
       const el = this.canvas()?.nativeElement;
-      const { yaw, pitch } = this.orientation(),
-        dark = this.theme.current() === 'dark';
       if (!el || !inView()) return;
-      const moving = this.moving(),
-        pixels = resolution();
-      const frame = requestAnimationFrame(() => {
-        if (el.width !== pixels) {
-          el.width = pixels;
-          el.height = pixels;
-        }
-        draw(el, yaw, pitch, dark, moving);
-      });
+      const orientation = this.orientation();
+      const dark = this.theme.current() === 'dark';
+      const pixels = resolution();
+      const target = this.expanded() ? 1 : 0;
+      const immediate = reduced();
+      let previous = performance.now();
+      const render = (now: number) => {
+        spacing = advance(spacing, target, immediate, Math.max(1, now - previous));
+        previous = now;
+        if (el.width !== pixels) el.width = el.height = pixels;
+        draw(el, { ...orientation, spacing }, dark);
+        if (spacing !== target) frame = requestAnimationFrame(render);
+      };
+      let frame = requestAnimationFrame(render);
       onCleanup(() => cancelAnimationFrame(frame));
     });
   }
+
   protected start(e: PointerEvent) {
     if (!e.isPrimary || e.button !== 0) return;
     (e.currentTarget as HTMLCanvasElement).setPointerCapture(e.pointerId);
@@ -81,7 +91,6 @@ export class HeroComponent {
   }
   protected rotate(e: PointerEvent) {
     if (!this.drag || this.drag.id !== e.pointerId) return;
-    this.moving.set(true);
     this.turn((e.clientX - this.drag.x) * 0.011, (e.clientY - this.drag.y) * 0.011);
     this.drag.x = e.clientX;
     this.drag.y = e.clientY;
@@ -89,12 +98,13 @@ export class HeroComponent {
   protected end(e: PointerEvent) {
     if (this.drag?.id !== e.pointerId) return;
     this.drag = undefined;
-    this.moving.set(false);
   }
   protected turn(x: number, y: number) {
-    this.orientation.update((p) => ({ yaw: p.yaw + x, pitch: p.pitch + y }));
+    this.orientation.update((view) => turn(view, x, y));
   }
   protected reset() {
-    this.orientation.set({ yaw: -1.18, pitch: 0.3 });
+    this.drag = undefined;
+    this.orientation.set(INITIAL_VIEW);
+    this.expanded.set(false);
   }
 }
